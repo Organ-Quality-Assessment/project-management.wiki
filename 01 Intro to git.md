@@ -89,3 +89,16 @@ To update your feature branch from dev:
 To update dev from your feature branch:
 1. Commit and push all your changes to ensure the remote repository is up to date
 2. Go to the repo via the GitHub website. Click the pull requests tab on the top row and create a new pull request, asking to merge from your branch to dev. You should make sure to explain the comments what you have changed, confirm that there are no breaking changes, and that you have added/updated the documentation as necessary. When any checks have been completed you can then submit your pull request. The pull request should be approved by a colleague, you can add them as a reviewer when created the pull request if you like. If any status check fail that prevent the merge, keep working on your branch to fix them, and return to your pull request once you've pushed the fixes.
+
+## PyCharm with git
+
+
+1. In a non-git project: click VCS (version control system) in the top bar 
+
+2. Select Enable Version Control Integration 
+
+3. Select Git from the options for version control 
+
+4. VCS in the toolbar will now change to ‘Git’, and give you access to common functions, committing, pushing, pulling etc. 
+
+5. You can login to GitHub from PyCharm if you want to clone directly, or you can clone on the command line and open a project and it will see that git is being used. (The downside of the first option is that it gives access via a third party app so you may need permission from organisation owners). 
