@@ -1,0 +1,78 @@
+## Linking a local machine to a GitHub account 
+
+The first time you set up Git on your local machine, you will need to set up a key pair (you will keep the private key and give GitHub your public key) so that your computer can authenticate with GitHub. You only need to do this once per machine.
+
+1. Use `ssh-keygen` to create a key pair on command line. Accept the default save folder. 
+
+2. Copy the public key (go to the `.ssh` folder and open the `id_rsa.pub` file in a text editor, then highlight and copy). 
+
+3. Upload the public key to GitHub (settings > ssh and gpg keys), paste the key you copied when requested.  
+
+4. Set commit name and email address in the command line: `git config –global user.name “”`, `git config –global user.email “” `
+
+## Clone a repository from GitHub 
+
+You can get a local copy of a repo from GitHub by 'cloning'.
+
+1. Go to the repository of interest on GitHub and click the green ‘ <> code’ button 
+
+2. Copy the git repository address (in the form git@github.com:... ) 
+
+3. `git clone git@github.com:...`  (use the repository address copied in the above step) 
+
+4. Check the clone has worked with your file viewer, you should now have the repository files in a folder on your local machine! 
+
+## Change branch locally. 
+
+In Git branches are a way to have differnt versions of your code. When you create a branch, you effectively take a snapshot of the current state of the code to work on. Branches are a key way to organise a group of people working collaboratively on a repo, and to organise code for development and production. You can read about how we are using branches to organise the development within this project in the next section of this wiki.
+
+1. View branches available with `git branch`
+
+2. Use `git checkout branchname` to switch to the branch you want swapping ‘branch name’ for the name you want 
+
+e.g. switch back to main with `git checkout main`
+
+
+## Committing and pushing your work to the remote repository 
+
+When working locally your changes can be within three areas or states: your current working tree, your staging area and commited to your repository. 
+
+![Staging diagram](assets/staging.svg)
+
+When you first make a change that change is in your working tree and git is not tracking it. You can then tell git to track that file by adding it to your staging area. Te next step is to commit that change to your repository. Finally, you push what is in your repository to the remote on GitHub after making sure you have pulled any remote changes down to your local copy first. It is good practice got habitually pull changes each time you start working as well to make sure you stay up to date.
+
+It is worth getting into the hait of commiting regularly so that collaborators always have the latest version of your code and it is backed up should something happen to your laptop.
+
+1. Make a local change 
+
+2. `git status` to show the new change is untracked  
+
+3. `git add filename `
+
+4. `git commit filename –m “commit message here” `. NB: can use wildcards if you have multiple files to commit, eg. `git commit * -m “committing all changed files” `
+
+5. `git status` to check this has worked.  
+
+6. `git pull`  (pull remote changes before you push!) 
+
+7. `git push `
+
+
+## Create a new branch  
+
+1. `git checkout –b newbranch` (replace newbranch with your chosen name)
+
+2. `git push –set-upstream origin newbranch` 
+
+
+## Restore a bad change  
+
+1. `git status`  (show the changed file to identify where things are wrong) 
+
+2. `git restore filename`  (replace with the filename you want to remove the error from) 
+
+3. If you have accidentally added the wrong file and it is showing green, ready to be committed: 
+
+`git restore –staged filename `
+
+If you would like more information on using git, we teach from the Software Carpentries syllabus that you can find [here](https://swcarpentry.github.io/git-novice/01-basics/index.html).
