@@ -1,3 +1,5 @@
+The instructions here focus on using the command line to interact with git in order to introduce the core concepts. You can also use the git features within your IDE (most common IDEs will havea git integration) or use a GUI such as GitHub Desktop.
+
 ## Linking a local machine to a GitHub account 
 
 The first time you set up Git on your local machine, you will need to set up a key pair (you will keep the private key and give GitHub your public key) so that your computer can authenticate with GitHub. You only need to do this once per machine.
@@ -76,3 +78,14 @@ It is worth getting into the hait of commiting regularly so that collaborators a
 `git restore –staged filename `
 
 If you would like more information on using git, we teach from the Software Carpentries syllabus that you can find [here](https://swcarpentry.github.io/git-novice/01-basics/index.html).
+
+## Merging
+There are two main circumstances you might want to marge a branch: you want to update your feature branch from dev to get the latest changes from your collaborators (either so you can carry on working or in  advance of updating dev from your branch) or you have completed changes ready to be deployed to the staging cloud environment and want to merge onto dev.
+
+To update your feature branch from dev:
+1. `git checkout mybranch`
+2. `git merge dev`
+
+To update dev from your feature branch:
+1. Commit and push all your changes to ensure the remote repository is up to date
+2. Go to the repo via the GitHub website. Click the pull requests tab on the top row and create a new pull request, asking to merge from your branch to dev. You should make sure to explain the comments what you have changed, confirm that there are no breaking changes, and that you have added/updated the documentation as necessary. When any checks have been completed you can then submit your pull request. The pull request should be approved by a colleague, you can add them as a reviewer when created the pull request if you like. If any status check fail that prevent the merge, keep working on your branch to fix them, and return to your pull request once you've pushed the fixes.
