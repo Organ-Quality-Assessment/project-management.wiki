@@ -1,1 +1,1 @@
-Welcome to the project-management wiki!
+This wiki describes the tools and practices used to manage technical development within the OrQA project. To contribute, clone the wiki and start adding content. Note, there is a known issue with cloning wiki's using GitHub Desktop, please clone using the command line. You can then use GitHub Desktop for commits etc if you want to.
