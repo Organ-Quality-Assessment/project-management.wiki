@@ -1,4 +1,4 @@
-It is good practice to follow some common software engineering best practices. Given this project may result in a commercial and medical production it is even more important to follow these practices to create an audit trail of decisions and development.
+As this is a large, collaborative project with medical applications we are asking all contributors to adhere to some common software engineering best practices. Given this project may result in a commercial and medical production it is even more important to follow these practices to create an audit trail of decisions and development.
 
 ## Branches
 
