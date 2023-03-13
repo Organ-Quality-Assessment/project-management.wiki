@@ -1,4 +1,4 @@
-The instructions here focus on using the command line to interact with git in order to introduce the core concepts. You can also use the git features within your IDE (most common IDEs will havea git integration) or use a GUI such as GitHub Desktop.
+The instructions here focus on using the command line to interact with git in order to introduce the core concepts. You can also use the git features within your IDE (most common IDEs will have a git integration) or use a GUI such as GitHub Desktop.
 
 ## Linking a local machine to a GitHub account 
 
@@ -26,7 +26,7 @@ You can get a local copy of a repo from GitHub by 'cloning'.
 
 ## Change branch locally. 
 
-In Git branches are a way to have differnt versions of your code. When you create a branch, you effectively take a snapshot of the current state of the code to work on. Branches are a key way to organise a group of people working collaboratively on a repo, and to organise code for development and production. You can read about how we are using branches to organise the development within this project in the next section of this wiki.
+In Git branches are a way to have different versions of your code. When you create a branch, you effectively take a snapshot of the current state of the code to work on. Branches are a key way to organise a group of people working collaboratively on a repo, and to organise code for development and production. You can read about how we are using branches to organise the development within this project in the next section of this wiki.
 
 1. View branches available with `git branch`
 
@@ -37,13 +37,13 @@ e.g. switch back to main with `git checkout main`
 
 ## Committing and pushing your work to the remote repository 
 
-When working locally your changes can be within three areas or states: your current working tree, your staging area and commited to your repository. 
+When working locally your changes can be within three areas or states: your current working tree, your staging area and committed to your repository. 
 
 ![Staging diagram](assets/staging.svg)
 
 When you first make a change that change is in your working tree and git is not tracking it. You can then tell git to track that file by adding it to your staging area. Te next step is to commit that change to your repository. Finally, you push what is in your repository to the remote on GitHub after making sure you have pulled any remote changes down to your local copy first. It is good practice got habitually pull changes each time you start working as well to make sure you stay up to date.
 
-It is worth getting into the hait of commiting regularly so that collaborators always have the latest version of your code and it is backed up should something happen to your laptop.
+It is worth getting into the habit of committing regularly so that collaborators always have the latest version of your code and it is backed up should something happen to your laptop.
 
 1. Make a local change 
 
@@ -80,7 +80,7 @@ It is worth getting into the hait of commiting regularly so that collaborators a
 If you would like more information on using git, we teach from the Software Carpentries syllabus that you can find [here](https://swcarpentry.github.io/git-novice/01-basics/index.html).
 
 ## Merging
-There are two main circumstances you might want to marge a branch: you want to update your feature branch from dev to get the latest changes from your collaborators (either so you can carry on working or in  advance of updating dev from your branch) or you have completed changes ready to be deployed to the staging cloud environment and want to merge onto dev.
+There are two main circumstances you might want to merge a branch: you want to update your feature branch from dev to get the latest changes from your collaborators (either so you can carry on working or in  advance of updating dev from your branch) or you have completed changes ready to be deployed to the staging cloud environment and want to merge onto dev.
 
 To update your feature branch from dev:
 1. `git checkout mybranch`
@@ -102,3 +102,5 @@ To update dev from your feature branch:
 4. VCS in the toolbar will now change to ‘Git’, and give you access to common functions, committing, pushing, pulling etc. 
 
 5. You can login to GitHub from PyCharm if you want to clone directly, or you can clone on the command line and open a project and it will see that git is being used. (The downside of the first option is that it gives access via a third party app so you may need permission from organisation owners). 
+
+NB: if you open a project in PyCharm that was either cloned from git or that has already had a git repository initialised, PyCharm will detect this and automatically show you the git toolbars.
