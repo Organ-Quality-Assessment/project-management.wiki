@@ -12,3 +12,10 @@
 # Creating a cloud function
 
 # Creating an event triggered cloud function
+
+# Creating an http endpoint for a cloud function
+https://docs.oracle.com/en-us/iaas/developer-tutorials/tutorials/functions/func-api-gtw/01-summary.htm 
+
+1. Create a Gateway
+2. Within the gateway create a deployment. When given the option what type of deployment, select 'Cloud functions'. Make a note of the route you have selected for this function as this does not seem to be available after creation!
+3. Create the dynamic group and policy described in the link above.
