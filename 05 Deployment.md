@@ -9,14 +9,39 @@
 ß* Allow group NHSBT to use object-family in compartment Development where all {target.bucket.name='NHSBT'}
 
 # Creating a cloud function
+To ensure your code is stored under version code and that you can edit it via an IDE rather than the Oracle cloud shell, work locally in a new repo, or in the 'oracle-functions' repo. In this repo each function is in its own directory. You can see the standard files required in the examples in the repo. 'bucket-is-updated' is an example of a function that is triggered when an image is put in a particualr bucket, and contains reference code for getting the details of the triggering event, getting an image from a bucket and doing some manipulation such as interacting with exif data. Once you are happy with your function, commit your code. 
+
+To deploy or update a function:   
+1. Open the Cloud Shell through the Oracle website
+2. Change directory into the 'oracle-functions' directory or clone this repository and then change directory into it
+3. If you already have the directory run git pull
+4. Change directory into the one for the function you want to deploy
+5. Deploy the function: fn -v deploy --app <application-name> e.g. fn -v deploy --app watch-bucket
+
 
 # Creating an event triggered cloud function
+1. Set up a function as above 
+2. Create an event triggered rule through the Oracle interface, in 'Rules'. In 'Event Matching' on the left hand menu, add an event type, e.g. 'Object - Create'. Add attribute types to point the rule at the correct resource, e.g. provide a compartment ID and bucket ID. 
+3. Create a dynamic group for your function. There is already one in the Development compartment called 'functions-dynamic group' that uses this rule to match all functions in the compartment `All {resource.type = 'fnfunc', resource.compartment.id = 'ocid1.compartment.oc1..aaaaaaaahtipcxfxn5zjxz5rg4lxkalewg2uaez52ztxbwquercrffin23ja'}`. You could be more specific if required. 
+4. Create a policy that allows the dynamic group to interact with objects in the required bucket(s), e.g. there is a policy called 'functions-bucket-policy' that contains these rules relating to objects, buckets and logs:
+```
+Allow dynamic-group functions-dynamic-group to manage objects in compartment Development where target.bucket.name='input-bucket'	
+Allow dynamic-group functions-dynamic-group to manage objects in compartment Development where target.bucket.name='processed-bucket'	
+Allow dynamic-group functions-dynamic-group to use log-content in compartment Development	
+Allow dynamic-group functions-dynamic-group to manage buckets in compartment Development where target.bucket.name='input-bucket'	
+Allow any-user to use log-content in compartment Development	
+Allow dynamic-group functions-dynamic-group to manage buckets in compartment Development where target.bucket.name='images'	
+Allow dynamic-group functions-dynamic-group to manage objects in compartment Development where target.bucket.name='images'	
+Allow dynamic-group functions-dynamic-group to use cloud-shell in compartment Development	
+Allow dynamic-group functions-dynamic-group to use functions-family in compartment Development
+```
+5. Trigger the function by putting a new object in the correct bucket and check to logs to see if the function runs. If you need to adjust the policies you may see an error message suggesting this issue.
 
 # Creating an http endpoint for a cloud function
 https://docs.oracle.com/en-us/iaas/developer-tutorials/tutorials/functions/func-api-gtw/01-summary.htm 
 
 1. Create a Gateway
-2. Within the gateway create a deployment. The 'Path prefix' on the first page gets displayed to you once you have created the gateway. However, the path for the individual route never seems to get shown to you again so make sure to make a note of it. When asked to select a 'Backend type', select Oracle functions and select the required Application and Function. You may need to configure CORS, currently set to '*', but this may need adjusting in the future. For testing you can set this up with no authentication, although we may want too adjust this in the future if required. 
+2. Within the gateway create a deployment. The 'Path prefix' on the first page gets displayed to you once you have created the gateway. However, the path for the individual route never seems to get shown to you again so make sure to make a note of it. When asked to select a 'Backend type', select Oracle functions and select the required Application and Function. You may need to configure CORS, currently set to '*', but this may need adjusting in the future. For testing you can set this up with no authentication, although we may want to adjust this in the future if required. 
 3. Create the dynamic group and policy described in the link above.
 4. To call the function, use the URL listed on the Gateway details page with the route you created above. You should provide JSON in the body for the function to access from the 'data' parameter. 
 
