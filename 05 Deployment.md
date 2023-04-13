@@ -6,8 +6,7 @@
 
 * Allow group NHSBT to inspect compartments in tenancy	Row with I.D. Allow group NHSBT to inspect compartments in tenancy
 * Allow group NHSBT to use object-family in compartment Development where all {target.bucket.name='NHSBT'}	Row with I.D. Allow group NHSBT to use object-family in compartment Development where all {target.bucket.name='NHSBT'}
-* Allow group NHSBT to manage objects in compartment Development where all {target.bucket.name='NHSBT', any { request.permission!='OBJECT_DELETE'}}	Row with I.D. Allow group NHSBT to manage objects in compartment Development where all {target.bucket.name='NHSBT', any { request.permission!='OBJECT_DELETE'}}
-* Allow group NHSBT to use object-family in compartment Development where all {target.bucket.name='NHSBT'}
+ß* Allow group NHSBT to use object-family in compartment Development where all {target.bucket.name='NHSBT'}
 
 # Creating a cloud function
 
@@ -17,5 +16,9 @@
 https://docs.oracle.com/en-us/iaas/developer-tutorials/tutorials/functions/func-api-gtw/01-summary.htm 
 
 1. Create a Gateway
-2. Within the gateway create a deployment. When given the option what type of deployment, select 'Cloud functions'. Make a note of the route you have selected for this function as this does not seem to be available after creation!
+2. Within the gateway create a deployment. The 'Path prefix' on the first page gets displayed to you once you have created the gateway. However, the path for the individual route never seems to get shown to you again so make sure to make a note of it. When asked to select a 'Backend type', select Oracle functions and select the required Application and Function. You may need to configure CORS, currently set to '*', but this may need adjusting in the future. For testing you can set this up with no authentication, although we may want too adjust this in the future if required. 
 3. Create the dynamic group and policy described in the link above.
+4. To call the function, use the URL listed on the Gateway details page with the route you created above. You should provide JSON in the body for the function to access from the 'data' parameter. 
+
+# Interacting with cloud resources from Strapi or elsewhere
+API documentation with examples from Python and Typescript SDKs.
