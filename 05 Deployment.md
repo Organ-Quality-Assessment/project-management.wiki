@@ -47,3 +47,16 @@ https://docs.oracle.com/en-us/iaas/developer-tutorials/tutorials/functions/func-
 
 # Interacting with cloud resources from Strapi or elsewhere
 API documentation with examples from Python and Typescript SDKs.
+
+# Deploying Angular client in a Container Instance
+See client repo README
+
+# Deploying Strapi into a Compute Instance
+See strapi repo README
+
+# Pointing a domain name at Angular client
+We have purchased the orqa.uk domain from Google Domains and this is associated with a Google Workspace. We pay per user for this workspace so currently Kate is the only user. We will transfer ownership to the RSE gmail account shortly. 
+
+You then need to create a load balancer within Oracle and add the container instance as a backend to this load balancer. You can log into Mark's Cloudlfare account (you may need to contact him for access) and view the DNS records already set up for the client and GitHub Pages site. To point this record at the Angular client, you can add the public IP for the load balancer (find this through Oracle's interface) to Cloudflare.  You can download the approriate certificates from Cloudflare and add them to the load balancer as a 'Certificate service managed certificate'. Use the load balancer 'lb_2023-0328-1511' as a template. You will need a new load balancer for each container you want to make accessible via https. 
+
+This link might be useful: https://www.ateam-oracle.com/post/load-balancing-ssl-traffic-in-oci.
