@@ -1,0 +1,34 @@
+# Uploading data to Oracle
+
+This page will cover uploading images to buckets and uploading data to the databases. In all cases, interacting with oracle requires a login and the appropriate permissions, so if you encounter any issues with permissions errors please contact the Newcastle team to ensure that your user account has the authority to take the action you are trying.
+
+## Uploading a single (or a small number) of files to a bucket
+
+For small numbers of images or small file sizes, the easiest way to upload images to an oracle cloud bucket is via the oracle cloud user interface. Once you have logged into the oracle cloud web interface, navigate to Buckets via the top left burger menu, selecting storage. Make sure you are in the correct compartment for the bucket if you are struggling to find it. Once you have found the bucket you are wanting to upload to, select the upload button and then choose the file you are interested in to upload. 
+
+## Bulk uploading multiple files to an oracle bucket
+
+For large numbers of files the user interface in the oracle cloud can be very slow, so the oracle command line interface is a way to do this far more efficiently. 
+
+In order to do this, you need to install the oracle command line interface. On linux, this can be done on the command line via: 
+`bash -c "$(curl -L https://raw.githubusercontent.com/oracle/oci-cli/master/scripts/install/install.sh)"`
+followed by `oci setup config`. For other operating systems follow instructions at: https://help.okta.com/oag/en-us/Content/Topics/Access-Gateway/deploy-oci-cli.htm 
+
+`oci os object bulk-upload -ns <namespace> -bn <bucket_name> --src-dir /filepath/image_folder --overwrite`
+
+for example:
+`oci os object bulk-upload -ns lrrho0j0b1ox -bn 'images' --src-dir /filepath/image_folder --overwrite`
+
+This can be tested first with a single image upload using the 'put' command, eg.:
+`oci os object put -ns lrrho0j0b1ox -bn 'images' --file /filepath/image14.jpg`
+
+
+## Uploading single (or small number) of data entries to the database
+
+For small numbers of entries, it is possible to upload data via strapi. You can upload data to strapi via the admin web interface, reaching this through http://<IP_address>:1337/admin/auth/login, e.g. for the development strapi: http://130.162.168.182:1337/admin/auth/login
+
+Login with your credentials (you may need to contact Kate or David in the Newcastle team to get admin access), and you are then able to add entries via the content manager and the 'create new entry' button on the top right. 
+
+## Bulk uploading data to the oracle hosted mysql database
+
+Uploading via csv file? TBC!
