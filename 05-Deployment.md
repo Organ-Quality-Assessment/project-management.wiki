@@ -60,3 +60,6 @@ We have purchased the orqa.uk domain from Google Domains and this is associated 
 You then need to create a load balancer within Oracle and add the container instance as a backend to this load balancer. You can log into Mark's Cloudlfare account (you may need to contact him for access) and view the DNS records already set up for the client and GitHub Pages site. To point this record at the Angular client, you can add the public IP for the load balancer (find this through Oracle's interface) to Cloudflare.  You can download the approriate certificates from Cloudflare and add them to the load balancer as a 'Certificate service managed certificate'. Use the load balancer 'lb_2023-0328-1511' as a template. You will need a new load balancer for each container you want to make accessible via https. 
 
 This link might be useful: https://www.ateam-oracle.com/post/load-balancing-ssl-traffic-in-oci.
+
+# Creating local access to SQL database
+To create local access from the command line or MySQL Workbench, you need to configure the correct security list policies (within the VCN) and then create a load balancer to get a public facing IP. Mike Riley from Oracle provided an excellent walkthrough [here](https://github.com/Organ-Quality-Assessment/project-management/blob/main/MYSQL-NLB%5B49%5D.pdf)
