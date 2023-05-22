@@ -2,6 +2,18 @@
 
 This page will cover uploading images to buckets and uploading data to the databases. In all cases, interacting with oracle requires a login and the appropriate permissions, so if you encounter any issues with permissions errors please contact the Newcastle team to ensure that your user account has the authority to take the action you are trying.
 
+## Stripping exif metadata from images pre-upload
+
+There may be personally identifiable information attached to the organ images in the metadata, so we need to strip this before use and particularly before the images can be displayed by the angular frontend tool to potential markers. 
+This can be done quickly on linux, using exiftool.
+Install on unix systems in the terminal using apt with:
+`sudo apt install libimage-exiftool-perl` 
+Then change directory into the folder containing your images and run:
+`exiftool -all= *.jpg`
+Changing the file ending for whatever your image file format is. This will strip the exif data from all image files in the current folder with the jpg format (or whatever format specified). The tool does preserve the original files too, renaming them as <filename>.jpg_original where filename is the original filename without the file type extension.
+
+
+
 ## Uploading a single (or a small number) of files to a bucket
 
 For small numbers of images or small file sizes, the easiest way to upload images to an oracle cloud bucket is via the oracle cloud user interface. Once you have logged into the oracle cloud web interface, navigate to Buckets via the top left burger menu, selecting storage. Make sure you are in the correct compartment for the bucket if you are struggling to find it. Once you have found the bucket you are wanting to upload to, select the upload button and then choose the file you are interested in to upload. 
