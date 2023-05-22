@@ -34,6 +34,8 @@ In order to do this, you need to install the oracle command line interface. On l
 `bash -c "$(curl -L https://raw.githubusercontent.com/oracle/oci-cli/master/scripts/install/install.sh)"`
 followed by `oci setup config`. For other operating systems follow instructions at: https://help.okta.com/oag/en-us/Content/Topics/Access-Gateway/deploy-oci-cli.htm 
 
+Once you have the oracle command line interface installed, open up a terminal on your machine and run the following command, replacing the namespace, bucket name and filepath with your own names and path. Bucket name and namespace can be checked via the oracle cloud web interface if you are unsure, and you do need to have created a bucket on the oracle cloud for this to work.
+
 `oci os object bulk-upload -ns <namespace> -bn <bucket_name> --src-dir /filepath/image_folder --overwrite`
 
 for example:
