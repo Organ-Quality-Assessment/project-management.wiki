@@ -42,6 +42,7 @@ for example:
 This can be tested first with a single image upload using the 'put' command, eg.:
 `oci os object put -ns lrrho0j0b1ox -bn 'images' --file /filepath/image14.jpg`
 
+(To find the namespace run the command `oci os ns get).
 
 ## Uploading single (or small number) of data entries to the database
 
