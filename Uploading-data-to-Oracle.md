@@ -12,7 +12,15 @@ Then change directory into the folder containing your images and run:
 `exiftool -all= *.jpg`
 Changing the file ending for whatever your image file format is. This will strip the exif data from all image files in the current folder with the jpg format (or whatever format specified). The tool does preserve the original files too, renaming them as <filename>.jpg_original where filename is the original filename without the file type extension.
 
+## Reducing file size for displaying on the web application and mobile app
+Install [ImageMagick](https://imagemagick.org/index.php). 
 
+This command seems to be good at reducing file size without losing quality:
+
+```
+mogrify -path resized -filter Triangle -define filter:support=2 -thumbnail 800 -unsharp 0.25x0.25+8+0.065 -dither None -posterize 136 -quality 82 -define jpeg:fancy-upsampling=off -define png:compression-filter=5 -define png:compression-level=9 -define png:compression-strategy=1 -define png:exclude-chunk=all -interlace none -colorspace sRGB -strip ./*.jpg
+```
+You can read more about what's going on [here](https://www.smashingmagazine.com/2015/06/efficient-image-resizing-with-imagemagick/).
 
 ## Uploading a single (or a small number) of files to a bucket
 
