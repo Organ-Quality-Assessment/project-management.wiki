@@ -51,4 +51,6 @@ Login with your credentials (you may need to contact Kate or David in the Newcas
 
 ## Bulk uploading data to the oracle hosted mysql database
 
-Uploading via csv file? TBC!
+Strapi has a plugin installed which allows you to upload a CSV. You can find this within each collection. There's a few useful things to know - to enter a true/false value use 1/0, and to create a relation include a column containing the ID e.g. to add a user have a columncalled 'users_permissions_user' and set to whatever user IDs you want to use. 
+
+The NORIS images are assigned IDs through a CSV so that they reflect the filenames, but if you don't include an id column, strapi will set that for you.
