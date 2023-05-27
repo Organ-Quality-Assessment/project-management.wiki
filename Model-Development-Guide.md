@@ -2,7 +2,7 @@ The purpose of this wiki page is to outline how the model development process wo
 
 Since the NHSBT images will be stored on Oracle cloud infrastructure and not downloadable to local storage, the model development has to be done on Oracle.
 
-We can download the NORIS images that we are currently using, but the model development should be done on Oracle anyway.
+We have local copies of the NORIS images that we are currently using, but the model development should be done on Oracle anyway.
 
 # Model development approaches
 
