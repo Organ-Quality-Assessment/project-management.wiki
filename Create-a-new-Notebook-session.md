@@ -48,4 +48,8 @@ You should now be able to see the files in the repository on the left-hand sideb
 
 ![image](https://github.com/Organ-Quality-Assessment/project-management/assets/770039/1ff889ea-a6c7-4fdb-a158-3389127a2b7c)
 
+# Conda environment
 
+Here is some Oracle cloud documentation that might help:
+
+https://docs.public.oneportal.content.oci.oraclecloud.com/en-us/iaas/data-science/using/conda_installing.htm
