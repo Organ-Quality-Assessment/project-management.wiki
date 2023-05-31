@@ -53,3 +53,16 @@ You should now be able to see the files in the repository on the left-hand sideb
 Here is some Oracle cloud documentation that might help:
 
 https://docs.public.oneportal.content.oci.oraclecloud.com/en-us/iaas/data-science/using/conda_installing.htm
+
+The key command is:
+
+`odsc conda install --s <slug>`
+
+I have used `tensorflow28_p38_cpu_v1` as the slug.
+
+This should set up the conda environment in:
+
+`/home/datascience/conda`
+
+You can now select the environment from the drop-down menu in the top right corner of the notebook.
+
