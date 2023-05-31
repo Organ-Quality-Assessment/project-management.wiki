@@ -66,3 +66,4 @@ This should set up the conda environment in:
 
 You can now select the environment from the drop-down menu in the top right corner of the notebook.
 
+![image](https://github.com/Organ-Quality-Assessment/project-management/assets/770039/c5a4c113-ea34-40ea-b796-8298becedb52)
