@@ -4,10 +4,10 @@
 
 ## Git
 
-- [[Intro to git]]
-- [[Branches, issues and testing]]
-- [[README template]]
-- [[Pull request template]]
+- [[01 Intro to git]]
+- [[02 Branches, issues and testing]]
+- [[03 README template]]
+- [[04 Pull request template]]
 
 ## Oracle
 
