@@ -1,15 +1,15 @@
 # Creating users with access only to specific resources
 1. Create a federate user. In the Oracle interface go to Identity > Federation > OracleCloudIdentityService > Create user.
 2. Create a group for that user, if you do not already have one. Go to Identity > Groups > Create group, e.g. 'NHSBT'. Add your user to this group.
-3. A federated user requires the federated group to be mapped to the group you have just created. To do this, go to Identity > Federation and follow the link called 'Oracle Identity Cloud Service Console'. Click on Group Mappings on the left hand menu and add a new mapping. You may need to have created the group within the Oracle Identity Cloud Service Concole first (**TBC**). 
-4. Create a policy that allows this group to have the required access. Go to Identity > POlicies and create a policy.  You may need to create the policy atroot compartment level. For example, to provide someone with access to a single bucket (e.g. NHSBT), use these policies: 
+3. A federated user requires the federated group to be mapped to the group you have just created. To do this, go to Identity > Federation and follow the link called 'Oracle Identity Cloud Service Console'. Click on Group Mappings on the left hand menu and add a new mapping. You may need to have created the group within the Oracle Identity Cloud Service Console first. 
+4. Create a policy that allows this group to have the required access. Go to Identity > Policies and create a policy.  You may need to create the policy atroot compartment level. For example, to provide someone with access to a single bucket (e.g. NHSBT), use these policies: 
 
 * Allow group NHSBT to inspect compartments in tenancy	Row with I.D. Allow group NHSBT to inspect compartments in tenancy
 * Allow group NHSBT to use object-family in compartment Development where all {target.bucket.name='NHSBT'}	Row with I.D. Allow group NHSBT to use object-family in compartment Development where all {target.bucket.name='NHSBT'}
 ß* Allow group NHSBT to use object-family in compartment Development where all {target.bucket.name='NHSBT'}
 
 # Creating a cloud function
-To ensure your code is stored under version code and that you can edit it via an IDE rather than the Oracle cloud shell, work locally in a new repo, or in the 'oracle-functions' repo. In this repo each function is in its own directory. You can see the standard files required in the examples in the repo. 'bucket-is-updated' is an example of a function that is triggered when an image is put in a particualr bucket, and contains reference code for getting the details of the triggering event, getting an image from a bucket and doing some manipulation such as interacting with exif data. Once you are happy with your function, commit your code. 
+To ensure your code is stored under version code and that you can edit it via an IDE rather than the Oracle cloud shell, work locally in a new repo, or in the 'oracle-functions' repo. In this repo each function is in its own directory. You can see the standard files required in the examples in the repo. 'bucket-is-updated' is an example of a function that is triggered when an image is put in a particular bucket, and contains reference code for getting the details of the triggering event, getting an image from a bucket and doing some manipulation such as interacting with exif data. Once you are happy with your function, commit your code. 
 
 To deploy or update a function:   
 1. Open the Cloud Shell through the Oracle website
@@ -57,7 +57,7 @@ See strapi repo README
 # Pointing a domain name at Angular client
 We have purchased the orqa.uk domain from Google Domains and this is associated with a Google Workspace. We pay per user for this workspace so currently Kate is the only user. We will transfer ownership to the RSE gmail account shortly. 
 
-You then need to create a load balancer within Oracle and add the container instance as a backend to this load balancer. You can log into Mark's Cloudlfare account (you may need to contact him for access) and view the DNS records already set up for the client and GitHub Pages site. To point this record at the Angular client, you can add the public IP for the load balancer (find this through Oracle's interface) to Cloudflare.  You can download the approriate certificates from Cloudflare and add them to the load balancer as a 'Certificate service managed certificate'. Use the load balancer 'lb_2023-0328-1511' as a template. You will need a new load balancer for each container you want to make accessible via https. 
+You then need to create a load balancer within Oracle and add the container instance as a backend to this load balancer. You can log into Mark's Cloudlfare account (you may need to contact him for access) and view the DNS records already set up for the client and GitHub Pages site. To point this record at the Angular client, you can add the public IP for the load balancer (find this through Oracle's interface) to Cloudflare.  You can download the appropriate certificates from Cloudflare and add them to the load balancer as a 'Certificate service managed certificate'. Use the load balancer 'lb_2023-0328-1511' as a template. You will need a new load balancer for each container you want to make accessible via https. 
 
 This link might be useful: https://www.ateam-oracle.com/post/load-balancing-ssl-traffic-in-oci.
 
