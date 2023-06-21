@@ -19,6 +19,7 @@
 ## Model Development
 
 - [[Model Development Guide]]
+- [[Functions for Oracle Notebooks and Machine Learning]]
 
 ## Model Deployment
 
