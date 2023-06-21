@@ -24,3 +24,7 @@
 ## Model Deployment
 
 - [[Model Deployment Guide]]
+
+## Model Documentation
+
+- [[Random Model]]
