@@ -90,6 +90,30 @@ To update dev from your feature branch:
 1. Commit and push all your changes to ensure the remote repository is up to date
 2. Go to the repo via the GitHub website. Click the pull requests tab on the top row and create a new pull request, asking to merge from your branch to dev. You should make sure to explain the comments what you have changed, confirm that there are no breaking changes, and that you have added/updated the documentation as necessary. When any checks have been completed you can then submit your pull request. The pull request should be approved by a colleague, you can add them as a reviewer when created the pull request if you like. If any status check fail that prevent the merge, keep working on your branch to fix them, and return to your pull request once you've pushed the fixes.
 
+## Merging a specific change
+
+Sometimes you may not want to merge the whole of a branch into the one you are working on, but you might want to get updates to relevant files (e.g. the ml_utils_ncl.py function updates). 
+
+How to do this:
+
+1. Ensure that git is tracking the remote branch you want changes from on your local machine. You can check what branches you are tracking locally in the command line with `git branch`, which will list the branches git knows. If you are missing the remote branch you need, you can start tracking it by checking out the remote branch `git checkout origin/branchname` 
+
+2. Pull updates to the remote branch by checking out the branch and then doing a git pull. On the command line this is `git checkout branchname` then `git pull`, and return to your original branch with another checkout `git checkout originalbranchname`
+
+3. Once in your working branch, you can pull the updates to specific files with a checkout of just those files: `git checkout remotebranchname filename1 filename2`
+
+4. If you run `git status` in the command line you should now see the files that you wanted have updates and are added to your local branch. 
+
+For a working run through to get the latest function updates from dev:
+
+```
+git checkout dev
+git pull
+git checkout mybranch
+git checkout dev ml_utils_ncl.py
+```
+
+
 ## PyCharm with git
 
 

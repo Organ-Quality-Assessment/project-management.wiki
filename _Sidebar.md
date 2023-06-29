@@ -8,14 +8,23 @@
 - [[02 Branches, issues and testing]]
 - [[03 README template]]
 - [[04 Pull request template]]
-- [[05 Deployment]]
 
 ## Oracle
 
 - [[Accessing Oracle]]
 - [[Create a new Notebook session]]
 - [[Uploading data to Oracle]]
+- [[Deployment]]
 
 ## Model Development
 
 - [[Model Development Guide]]
+- [[Functions for Oracle Notebooks and Machine Learning]]
+
+## Model Deployment
+
+- [[Model Deployment Guide]]
+
+## Model Documentation
+
+- [[Random Model]]
