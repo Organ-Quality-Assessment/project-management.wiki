@@ -104,7 +104,7 @@ server {
 }
 
 ```
-1. Ask certbot to create the required certificates `docker compose run certbot certonly -d strapi-prod.orqa.uk --manual --preferred-challenges dns` (inserting your url). You will be asked to provide your email address. At the point where you are asked to create a TXT file, go to Cloudflare and use the name and value provided by certbot to create a new TXT record in cloudflare. You can test this has worked by visiting the Google DNS dig service that certbot recommends (e.g. https://toolbox.googleapps.com/apps/dig/#TXT/_acme-challenge.orqa-strapi-dev.orqa.uk). Once this has worked, press Enter. 
+1. Ask certbot to create the required certificates `docker compose run certbot certonly -d strapi-prod.orqa.uk --manual --preferred-challenges dns` (inserting your url). You will be asked to provide your email address. At the point where you are asked to create a TXT file, go to Cloudflare and use the name and value provided by certbot to create a new TXT record in cloudflare. You can test this has worked by visiting the Google DNS dig service that certbot recommends (e.g. https://toolbox.googleapps.com/apps/dig/#TXT/_acme-challenge.orqa-strapi-dev.orqa.uk) and clicking 'Raw View'. Once this has worked, press Enter. 
 1. You should see a message confirming that cerbot has created your certificates. 
 1. You can now bring the rest of the stack up using `docker compose up -d`. Other useful commands are `docker compose restart`, `docker compose logs -f strapi` (replace strapi with nginx). If you encounter any issues, check that nginx has started correctly (`docker compose logs -f nginx`)
 
@@ -124,3 +124,5 @@ Note: You need to make a change to the strapi config as described here to get th
 
 
 For convenience, you can add your user to the docker users group to avoid using sudo: `sudo usermod -aG docker $USER` `newgrp docker`
+
+If you need to restart this process, remove etc-letsencrypt and cerbot folders (`sudo rm -r certbot`), and all docker containers (`docker compose down` and `docker system prune`).

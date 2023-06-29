@@ -9,12 +9,15 @@
 - [[03 README template]]
 - [[04 Pull request template]]
 
+
 ## Oracle
 
 - [[Accessing Oracle]]
 - [[Create a new Notebook session]]
 - [[Uploading data to Oracle]]
 - [[Deployment]]
+- [[Strapi, Nginx and Certbot]]
+
 
 ## Model Development
 
