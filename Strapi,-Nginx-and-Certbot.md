@@ -122,6 +122,9 @@ To do a dry run:
 To run the renewal command for real:
 `docker compose run certbot certonly --force-renewal --webroot --webroot-path /var/www/certbot -d strapi-dev.orqa.uk`
 
+## Updating notification email
+`docker compose run certbot update_account --email [email]`
+
 ## Links
 https://pentacent.medium.com/nginx-and-lets-encrypt-with-docker-in-less-than-5-minutes-b4b8a60d3a71 (did not use the init script as found this did not work)
 https://hackmd.io/@Vatten/HyA1k1_ut
