@@ -114,6 +114,14 @@ docker compose up -d strapi
 
 This certificate will not be automatically renewed and expires after 3 months. We need to add here either instructions for setting up automatic renewal or how to renew. 
 
+## Renewal
+
+To do a dry run:
+`docker compose run certbot certonly --force-renewal --webroot --webroot-path /var/www/certbot -d strapi-dev.orqa.uk --dry-run`
+
+To run the renewal command for real:
+`docker compose run certbot certonly --force-renewal --webroot --webroot-path /var/www/certbot -d strapi-dev.orqa.uk`
+
 ## Links
 https://pentacent.medium.com/nginx-and-lets-encrypt-with-docker-in-less-than-5-minutes-b4b8a60d3a71 (did not use the init script as found this did not work)
 https://hackmd.io/@Vatten/HyA1k1_ut
@@ -126,3 +134,4 @@ Note: You need to make a change to the strapi config as described here to get th
 For convenience, you can add your user to the docker users group to avoid using sudo: `sudo usermod -aG docker $USER` `newgrp docker`
 
 If you need to restart this process, remove etc-letsencrypt and cerbot folders (`sudo rm -r certbot`), and all docker containers (`docker compose down` and `docker system prune`).
+
