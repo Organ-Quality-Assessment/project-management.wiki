@@ -8,3 +8,6 @@ Add the following paths to access individual models:
 * `lrfrc` (liver random-forest-regression colour features)
 * `krfrc` (kidney random-forest-regression colour features)
 * `b_colour` (brian's colour feature extraction code)
+
+Add the following paths to access combined models:
+* `livmodels` (liver models)
