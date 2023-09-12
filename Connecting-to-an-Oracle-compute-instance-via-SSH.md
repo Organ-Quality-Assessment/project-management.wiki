@@ -1,5 +1,3 @@
-# Connecting to an Oracle compute instance via SSH
-
 This page provides instructions on how to connect to an Oracle compute instance (VM) via SSH.
 
 ## Create an Oracle compute instance
