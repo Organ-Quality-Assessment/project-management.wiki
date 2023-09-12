@@ -17,6 +17,7 @@
 - [[Uploading data to Oracle]]
 - [[Deployment]]
 - [[Strapi, Nginx and Certbot]]
+- [[Connecting to an Oracle compute instance via SSH]]
 
 
 ## Model Development
