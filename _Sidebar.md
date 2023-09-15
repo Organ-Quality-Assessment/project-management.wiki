@@ -28,6 +28,7 @@
 ## Model Deployment
 
 - [[Model Deployment Guide]]
+- [[Creating a simple cloud function in Oracle]]
 
 ## Model Documentation
 
