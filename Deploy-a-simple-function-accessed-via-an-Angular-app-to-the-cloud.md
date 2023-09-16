@@ -4,6 +4,10 @@ This page contains instructions to deploy a simple function accessed via an Angu
 
 ## Create an Angular app with input and submit button - for this example use the orqa-client app
 
+Clone the repository and run on your local machine using the instructions on the README
+
+[orqa-clint](https://github.com/Organ-Quality-Assessment/orqa-client)
+
 ## Create a function using the Fn open source project installed on your local machine
 
 ### Enable Hyper-V using PowerShell
