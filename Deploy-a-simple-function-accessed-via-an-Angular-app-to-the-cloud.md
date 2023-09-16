@@ -57,10 +57,10 @@ Edit your python function to do something basic - mine generates a random number
 > import json
 > import logging
 > import random
-
+>
 > from fdk import response
-
-
+>
+>
 > def handler(ctx, data: io.BytesIO = None):
 >     name = "Random"
 >     try:
@@ -68,7 +68,7 @@ Edit your python function to do something basic - mine generates a random number
 >         name = body.get("name")
 >     except (Exception, ValueError) as ex:
 >         logging.getLogger().info('error parsing json payload: ' + str(ex))
-
+>
 >     logging.getLogger().info("Inside Python Random function")
 >     return response.Response(
 >         ctx, response_data=json.dumps(
