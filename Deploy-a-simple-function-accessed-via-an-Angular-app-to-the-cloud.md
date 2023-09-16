@@ -76,6 +76,14 @@ Edit your python function to do something basic - mine generates a random number
 >         headers={"Content-Type": "application/json"}
 >     )
 
+### Create an app
+
+`fn create app pythonapp`
+
+### Deploy your Function to your App
+
+`fn --verbose deploy --app pythonapp --local`
+
 ## Use the angular app to call the function you have created and check that it works locally 
 
 # Set up the services on Oracle cloud
