@@ -98,8 +98,21 @@ And find your function within the app:
 
 `fn list functions pythonapp`
 
+### Invoke your deployed function
 
+Invoke with CLI:
 
+`fn invoke pythonapp pythonfn`
+
+Invoke with curl:
+
+Get endpoint:
+
+`fn inspect function pythonapp pythonfn`
+
+Invoke function:
+
+`curl -X "POST" -H "Content-Type: application/json" http://localhost:8080/invoke/01DJRP8FT8NG8G00GZJ0000002`
 
 
 ## Use the angular app to call the function you have created and check that it works locally 
