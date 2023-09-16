@@ -24,6 +24,24 @@ Open a PowerShell console as Administrator & run the following command:
 
 [Create a docker account](https://hub.docker.com/)
 
+### Install Fn project - "The container native serverless framework"
+
+Use Ubuntu Linux machine on Windows & install Fn
+
+`curl -LSs https://raw.githubusercontent.com/fnproject/cli/master/install | sh`
+
+Start Fn server:
+
+`fn start`
+
+It should be running at: http://localhost:8080
+
+Set context for local development environment:
+
+`fn update context registry fndemouser`
+
+### Create a function and deploy it on your local machine
+
 * Use the angular app to call the function you have created and check that it works locally 
 
 # Set up the services on Oracle cloud
