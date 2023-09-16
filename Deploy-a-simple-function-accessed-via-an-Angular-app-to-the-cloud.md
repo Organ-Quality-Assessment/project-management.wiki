@@ -2,8 +2,18 @@ This page contains instructions to deploy a simple function accessed via an Angu
 
 # Create the function and the app
 
-* Create an Angular app with input and submit button - for this example use the orqa-client app
-* Create a function using the Fn open source project installed on your local machine
+## Create an Angular app with input and submit button - for this example use the orqa-client app
+
+## Create a function using the Fn open source project installed on your local machine
+
+### Enable Hyper-V using PowerShell
+
+Open a PowerShell console as Administrator & run the following command:
+
+`Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All`
+
+### Install docker
+
 * Use the angular app to call the function you have created and check that it works locally 
 
 # Set up the services on Oracle cloud
