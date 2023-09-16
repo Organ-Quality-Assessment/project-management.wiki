@@ -104,6 +104,10 @@ Invoke with CLI:
 
 `fn invoke pythonapp pythonfn`
 
+Which gives the result:
+
+`{"message": 2}`
+
 Invoke with curl:
 
 Get endpoint:
@@ -113,6 +117,10 @@ Get endpoint:
 Invoke function:
 
 `curl -X "POST" -H "Content-Type: application/json" http://localhost:8080/invoke/01DJRP8FT8NG8G00GZJ0000002`
+
+Which gives the same result:
+
+`{"message": 2}`
 
 
 ## Use the angular app to call the function you have created and check that it works locally 
