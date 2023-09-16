@@ -84,6 +84,24 @@ Edit your python function to do something basic - mine generates a random number
 
 `fn --verbose deploy --app pythonapp --local`
 
+This generates docker container and deploys it
+
+You can find the docker image:
+
+`docker images | grep fndemouser`
+
+You can also list the apps:
+
+`fn list apps`
+
+And find your function within the app:
+
+`fn list functions pythonapp`
+
+
+
+
+
 ## Use the angular app to call the function you have created and check that it works locally 
 
 # Set up the services on Oracle cloud
