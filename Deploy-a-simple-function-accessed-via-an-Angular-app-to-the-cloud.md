@@ -47,11 +47,13 @@ Create your function - which I have done in python and called it pythonfn
 `fn init --runtime python pythonfn`
 
 This creates a directory 'pythonfn' with 3 files:
-* func.py
-* func.yaml
-* requirements.txt
+* func.py - contains your python function
+* func.yaml - contains metadata
+* requirements.txt - specifies the dependencies of your python function
 
-* Use the angular app to call the function you have created and check that it works locally 
+Edit your python function to do something basic - mine generates a random number between 1 and 4
+
+## Use the angular app to call the function you have created and check that it works locally 
 
 # Set up the services on Oracle cloud
 
