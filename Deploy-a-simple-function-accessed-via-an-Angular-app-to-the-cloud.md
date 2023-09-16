@@ -42,6 +42,15 @@ Set context for local development environment:
 
 ### Create a function and deploy it on your local machine
 
+Create your function - which I have done in python and called it pythonfn
+
+`fn init --runtime python pythonfn`
+
+This creates a directory 'pythonfn' with 3 files:
+* func.py
+* func.yaml
+* requirements.txt
+
 * Use the angular app to call the function you have created and check that it works locally 
 
 # Set up the services on Oracle cloud
