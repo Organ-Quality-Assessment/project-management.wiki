@@ -20,6 +20,10 @@ Open a PowerShell console as Administrator & run the following command:
 
 [Install Docker](https://docs.docker.com/desktop/install/windows-install/)
 
+### Create a docker account
+
+[Create a docker account](https://hub.docker.com/)
+
 * Use the angular app to call the function you have created and check that it works locally 
 
 # Set up the services on Oracle cloud
