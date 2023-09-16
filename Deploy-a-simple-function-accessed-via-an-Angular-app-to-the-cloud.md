@@ -53,6 +53,29 @@ This creates a directory 'pythonfn' with 3 files:
 
 Edit your python function to do something basic - mine generates a random number between 1 and 4
 
+`import io
+import json
+import logging
+import random
+
+from fdk import response
+
+
+def handler(ctx, data: io.BytesIO = None):
+    name = "Random"
+    try:
+        body = json.loads(data.getvalue())
+        name = body.get("name")
+    except (Exception, ValueError) as ex:
+        logging.getLogger().info('error parsing json payload: ' + str(ex))
+
+    logging.getLogger().info("Inside Python Random function")
+    return response.Response(
+        ctx, response_data=json.dumps(
+            {"message": random.randint(1,4)}),
+        headers={"Content-Type": "application/json"}
+    )`
+
 ## Use the angular app to call the function you have created and check that it works locally 
 
 # Set up the services on Oracle cloud
