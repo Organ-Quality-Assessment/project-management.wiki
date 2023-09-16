@@ -8,7 +8,7 @@ Clone the repository and run on your local machine using the instructions on the
 
 [orqa-client](https://github.com/Organ-Quality-Assessment/orqa-client)
 
-## Create a function using the Fn open source project installed on your local machine
+## Create a function using the Fn project on your local machine
 
 ### Enable Hyper-V using PowerShell
 
