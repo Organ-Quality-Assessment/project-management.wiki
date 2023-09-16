@@ -18,7 +18,7 @@ Open a PowerShell console as Administrator & run the following command:
 
 ### Install docker
 
-Install docker using this link: https://docs.docker.com/desktop/install/windows-install/
+[Install Docker](https://docs.docker.com/desktop/install/windows-install/)
 
 * Use the angular app to call the function you have created and check that it works locally 
 
