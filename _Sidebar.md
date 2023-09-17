@@ -28,7 +28,6 @@
 ## Model Deployment
 
 - [[Model Deployment Guide]]
-- [[Creating a simple Cloud Function in Oracle]]
 - [[Deploy a simple function accessed via an Angular app to the cloud]]
 
 ## Model Documentation
