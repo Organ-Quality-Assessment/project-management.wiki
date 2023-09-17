@@ -178,6 +178,10 @@ Now I see the error message:
 
 `Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource at http://localhost:8080/invoke/01HAFWF12MNG8G00GZJ0000002. (Reason: CORS header ‘Access-Control-Allow-Origin’ missing). Status code: 200.`
 
+Need to add the following headers in the POST request:
+
+`let headers = new HttpHeaders().set('Access-Control-Allow-Origin',"http://localhost:8080/")`
+
 
 
 # Set up the services on Oracle cloud
