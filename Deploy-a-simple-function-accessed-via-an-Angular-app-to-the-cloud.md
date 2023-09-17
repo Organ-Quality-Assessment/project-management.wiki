@@ -284,3 +284,33 @@ Make a POST request:
 I get a Not Authenticated error message:
 
 `{"code":"NotAuthenticated","message":"Not authenticated"}`
+
+You need to use oci to invoke the function with the endpoint:
+
+`oci raw-request --http-method POST --target-uri <endpoint> --request-body ""`
+
+This works from the cloud shell and I get the following response:
+
+{
+  "data": {
+    "B": 64,
+    "G": 98,
+    "R": 142,
+    "name": "Random",
+    "prediction": 3,
+    "rbg_feature": -0.02
+  },
+  "headers": {
+    "Access-Control-Allow-Origin": "*",
+    "Content-Length": "85",
+    "Content-Type": "application/json",
+    "Date": "Sun, 17 Sep 2023 18:31:33 GMT",
+    "Fn-Call-Id": "01HAJ6JD5P1BT0E2RZJ00ATKZ9",
+    "Fn-Fdk-Runtime": "python/3.9.16 final",
+    "Fn-Fdk-Version": "fdk-python/0.1.60",
+    "Opc-Request-Id": "7F4FCAA68E3D4255A2CAE855523518BB/01HAJ6JD5B00000000000C8Q1R/01HAJ6JD5B00000000000C8Q1S"
+  },
+  "status": "200 OK"
+}
+
+Now, how to call it from the angular app?
