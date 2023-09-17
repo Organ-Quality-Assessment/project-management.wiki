@@ -184,7 +184,7 @@ Need to add the following headers in the POST request:
 
 Still doesn't work.
 
-Actually, it should not be added to the header of the POST request, but to the header of the response.
+Actually, it should not be added to the header of the POST request, but to the header of the server response in the function.
 
 `headers={"Content-Type": "application/json", "Access-Control-Allow-Origin": "*"}`
 
