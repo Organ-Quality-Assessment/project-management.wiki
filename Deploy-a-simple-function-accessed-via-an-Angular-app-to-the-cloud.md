@@ -331,4 +331,14 @@ We examined 3 solutions:
 
 The API gateway did not work, or we could not find a way to make it work.
 
+Pass the credentials in the request made by the Angular app:
 
+# Other cloud providers
+
+We examined other cloud providers, to see if it was any easier.
+
+## AWS
+
+## Azure
+
+## Google Cloud 
