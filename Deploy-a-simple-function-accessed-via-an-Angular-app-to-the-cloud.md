@@ -182,7 +182,11 @@ Need to add the following headers in the POST request:
 
 `let headers = new HttpHeaders().set('Access-Control-Allow-Origin',"http://localhost:8080/")`
 
+Still doesn't work.
 
+Actually, it should not be added to the header of the POST request, but to the header of the response.
+
+`headers={"Content-Type": "application/json", "Access-Control-Allow-Origin": "*"}`
 
 # Set up the services on Oracle cloud
 
