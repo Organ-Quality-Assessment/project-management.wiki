@@ -29,6 +29,7 @@
 
 - [[Model Deployment Guide]]
 - [[Deploy a simple function accessed via an Angular app to the cloud]]
+- [[Data Science model deployments in Oracle]]
 
 ## Model Documentation
 
