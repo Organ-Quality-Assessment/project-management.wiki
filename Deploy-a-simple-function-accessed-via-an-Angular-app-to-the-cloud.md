@@ -314,3 +314,5 @@ This works from the cloud shell and I get the following response:
 }
 
 Now, how to call it from the angular app?
+
+# Invoking the function from outside of Oracle
