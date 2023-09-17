@@ -188,7 +188,7 @@ Actually, it should not be added to the header of the POST request, but to the h
 
 `headers={"Content-Type": "application/json", "Access-Control-Allow-Origin": "*"}`
 
-# Set up the services on Oracle cloud
+# Set up the function on Oracle cloud
 
 ## Set up the function application
 
@@ -251,7 +251,36 @@ Deploy your function:
 
 Invoke your function:
 
+`fn invoke random randomfn`
 
+`{"message": "Hello World"}`
 
+Now update the function to the random function generated in the previous section by copying this line into func.py:
 
-# Deploy the function and the app to the cloud
+`return response.Response(
+        ctx, response_data=json.dumps(
+            {"name": "Random", "prediction": random.randint(1,4), "R": 142, "G": 98, "B": 64, "rbg_feature": -0.02}),
+        headers={"Content-Type": "application/json", "Access-Control-Allow-Origin": "*"}
+    )`
+
+Redeploy the function and invoke it to check that it works:
+
+`fn -v deploy --app random`
+
+`fn invoke random randomfn`
+
+`{"name": "Random", "prediction": 4, "R": 142, "G": 98, "B": 64, "rbg_feature": -0.02}`
+
+Now check that you can invoke the function using the endpoint (URL):
+
+Find the endpoint:
+
+`fn inspect function random randomfn`
+
+Make a POST request:
+
+`curl -X "POST" -H "Content-Type: application/json" <endpoint>`
+
+I get a Not Authenticated error message:
+
+`{"code":"NotAuthenticated","message":"Not authenticated"}`
