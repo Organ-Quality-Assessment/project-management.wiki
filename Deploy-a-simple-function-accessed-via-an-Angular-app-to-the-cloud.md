@@ -339,6 +339,23 @@ We examined other cloud providers, to see if it was any easier.
 
 ## AWS
 
+Lambda is the way to create simple serverless functions in AWS.
+
+Create a new Lambda funtion - give it a name "randomfn", an architecture "x86_64" and select a language "Python 3.11"
+
+By default, it looks like this:
+
+`import json
+
+def lambda_handler(event, context):
+    # TODO implement
+    return {
+        'statusCode': 200,
+        'body': json.dumps('Hello from Lambda!')
+    } `
+
+Create a URL to call the function under Configuration.
+
 ## Azure
 
 ## Google Cloud 
