@@ -316,3 +316,19 @@ This works from the cloud shell and I get the following response:
 Now, how to call it from the angular app?
 
 # Invoking the function from outside of Oracle
+
+We raised an Oracle support ticket about this. It seems like a simple thing to want to do, but with no obvious way to do it.
+
+Endpoints cannot be called without authentication, so the question is how can we pass the authentication?
+
+Oracle support suggested setting up an intermediary service API between the app and the endpoint - either using an API gateway or a custom service. 
+
+We examined 3 solutions:
+
+1. Use an API gateway to pass credentials
+2. Pass the credentials from the OrQA app (insecure)
+3. Set up an intermediary API service to pass the request on to the endpoint
+
+The API gateway did not work, or we could not find a way to make it work.
+
+
