@@ -174,6 +174,12 @@ Can debug using console.log in the angular code:
 
 The output will not appear in your terminal. If you left-click on the webpage and select "Inspect", you will see the console.
 
+Now I see the error message:
+
+`Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource at http://localhost:8080/invoke/01HAFWF12MNG8G00GZJ0000002. (Reason: CORS header ‘Access-Control-Allow-Origin’ missing). Status code: 200.`
+
+
+
 # Set up the services on Oracle cloud
 
 # Deploy the function and the app to the cloud
