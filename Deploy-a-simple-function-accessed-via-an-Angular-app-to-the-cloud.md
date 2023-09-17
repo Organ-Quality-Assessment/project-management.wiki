@@ -190,4 +190,47 @@ Actually, it should not be added to the header of the POST request, but to the h
 
 # Set up the services on Oracle cloud
 
+## Set up the function application
+
+Go to Developer Services > Functions > Applications on the Oracle cloud menu
+
+Oracle cloud functions are based on the Fn project, so the set-up should be similar to the previous section.
+
+Create a new application, give it a name, specify VCN and subnet.
+
+Open the cloud shell
+
+Use the context for your region:
+
+`fn list context`
+`fn use context uk-london-1`
+
+Update the context with the functions compartment id:
+
+`fn update context oracle.compartment-id ocid1.compartment.oc1..aaaaaaaahtipcxfxn5zjxz5rg4lxkalewg2uaez52ztxbwquercrffin23ja`
+
+Provide a unique repository name prefix to distinguish your function from other peoples. I have used the prefix orqa so the image path for a 'hello' function is '<region-key>.ocir.io/<tenancy-namespace>/orqa/hello:0.0.1'
+
+`fn update context registry lhr.ocir.io/lrrho0j0b1ox/orqa`
+
+Generate an auth token which is your password for docker login. You do this on your oracle profile under Auth Tokens. The token will be shown only once, copy it somewhere and keep it safe.
+
+Log in to the registry using your Auth Token as password:
+
+`docker login -u 'lrrho0j0b1ox/oracleidentitycloudservice/robin.nandi@ncl.ac.uk' lhr.ocir.io` 
+
+Verify your set up by listing applications in the compartment:
+
+`fn list apps`
+
+> NAME                    ID
+> fm_run_kidney_LR_model  ocid1.fnapp.oc1.uk-london-1.aaaaaaaajejihlrrn4frrsox5hyaofwvbbfwnkpnuxsts452rq2htbxln4ra
+> fn_test                 ocid1.fnapp.oc1.uk-london-1.aaaaaaaan2jfmwoxy2ls6vorc2z7z4c5vrxbu5k6pvcegdyrk6lb5stahjoq
+> random                  ocid1.fnapp.oc1.uk-london-1.aaaaaaaabwum4s5chqropyqvmhwhrxsklnflogxrefmfwohkq5ib6ldngg2a
+> watch-bucket            ocid1.fnapp.oc1.uk-london-1.aaaaaaaaifacxzufv3mk2c5br5aatqer5az5gqjjlgmbnfpsxwnd6ahnwgbq
+
+## Create, Deploy and Invoke your function
+
+
+
 # Deploy the function and the app to the cloud
