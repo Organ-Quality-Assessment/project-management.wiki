@@ -196,7 +196,7 @@ Go to Developer Services > Functions > Applications on the Oracle cloud menu
 
 Oracle cloud functions are based on the Fn project, so the set-up should be similar to the previous section.
 
-Create a new application, give it a name, specify VCN and subnet.
+Create a new application, give it a name, specify VCN and subnet. Shape must be GENERIC_X86.
 
 Open the cloud shell
 
@@ -230,6 +230,27 @@ Verify your set up by listing applications in the compartment:
 > watch-bucket            ocid1.fnapp.oc1.uk-london-1.aaaaaaaaifacxzufv3mk2c5br5aatqer5az5gqjjlgmbnfpsxwnd6ahnwgbq
 
 ## Create, Deploy and Invoke your function
+
+Generate a hello world boilerplate function called randomfn:
+
+`fn init --runtime python randomfn`
+
+Switch into the generated directory:
+
+`cd randomfn`
+
+You should see the 3 created files:
+
+`func.py`
+`func.yaml`
+`requirements.txt`
+
+Deploy your function:
+
+`fn -v deploy --app random`
+
+Invoke your function:
+
 
 
 
