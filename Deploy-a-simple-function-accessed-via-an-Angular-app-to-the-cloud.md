@@ -36,6 +36,15 @@ Start Fn server:
 
 It should be running at: http://localhost:8080
 
+If you get the following error it probably means you are not running docker desktop:
+
+> The command 'docker' could not be found in this WSL 2 distro.
+> We recommend to activate the WSL integration in Docker Desktop settings.
+
+> For details about using Docker Desktop with WSL 2, visit:
+
+> https://docs.docker.com/go/wsl2/
+
 Set context for local development environment:
 
 `fn update context registry fndemouser`
@@ -124,6 +133,46 @@ Which gives the same result:
 
 
 ## Use the angular app to call the function you have created and check that it works locally 
+
+The code in the Angular app that calls the model looks like this:
+
+`let modelUrl = 'http://localhost:8080/invoke/01HAFWF12MNG8G00GZJ0000002'`
+
+`return this.http.post(modelUrl, base64result, {headers: headers})`
+
+`.subscribe({...})`
+
+First, need to modify our function to have the expected return fields in the http response.
+
+> {
+>               "name" : xxx,
+>               "prediction": xxx,
+>               "R": xxx,
+>               "G": xxx,
+>               "B": xxx,
+>               "rbg_feature": xxx,
+> }
+
+`response_data=json.dumps(
+            {"name": "Random", "prediction": random.randint(1,4), "R": 142, "G": 98, "B": 64, "rgb_feature": -0.02})`
+
+Now, need to redeploy our function to the app:
+
+`fn --verbose deploy --app pythonapp --local`
+
+And invoking the function now gives the response we expect:
+
+`fn invoke pythonapp pythonfn`
+
+`{"name": "Random", "prediction": 2, "R": 142, "G": 98, "B": 64, "rgb_feature": -0.02}`
+
+I am still not able to call the model from Angular.
+
+Can debug using console.log in the angular code:
+
+`console.log("Debug message")`
+
+The output will not appear in your terminal. If you left-click on the webpage and select "Inspect", you will see the console.
 
 # Set up the services on Oracle cloud
 
