@@ -345,17 +345,62 @@ Create a new Lambda funtion - give it a name "randomfn", an architecture "x86_64
 
 By default, it looks like this:
 
-`import json
+import json
 
 def lambda_handler(event, context):
     # TODO implement
     return {
         'statusCode': 200,
         'body': json.dumps('Hello from Lambda!')
-    } `
+    }
 
 Create a URL to call the function under Configuration.
 
+You can choose an Auth type:
+
+* AWS_IAM - Only authenticated IAM users and roles can make requests to your function URL.
+* None - Lambda won't perform any IAM authentication on requests to your function URL. The URL endpoint will be public.
+
+I chose None.
+
+This gives me a function URL which I can call using CURL from my laptop:
+
+`curl -X "POST" -H "Content-Type: application/json" <function URL>`
+
+With response:
+
+`"Hello from Lambda!"`
+
+Replacing the default "Hello" function with my random model:
+
+`json.dumps({"name": "Random", "prediction": random.randint(1,4), "R": 142, "G": 98, "B": 64, "rbg_feature": -0.02})`
+
+Click deploy and then invoke the function again:
+
+`{"name": "Random", "prediction": 3, "R": 142, "G": 98, "B": 64, "rbg_feature": -0.02}`
+
+Much easier!
+
 ## Azure
 
-## Google Cloud 
+Azure Functions is the way to create a simple severless function in Azure.
+
+
+
+## Google Cloud
+
+Cloud Functions is the way to create a simple serverless function in Google Cloud.
+
+Create a new project orqa.
+
+Search for cloud functions and create a new one called randomfn.
+
+You can make it a publicly avaiable function, or you can require authentication. I made mine public. 
+
+Select runtime Python 3.11 and edit the function inline then click deploy.
+
+A URL is automatically created and can be called from the command line on your home computer.
+
+`curl -X "POST" -H "Content-Type: application/json" https://europe-west2-orqa-399400.cloudfunctions.net/randomfn`
+
+ 
