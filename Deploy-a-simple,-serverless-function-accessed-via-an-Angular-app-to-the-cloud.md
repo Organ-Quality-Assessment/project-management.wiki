@@ -387,14 +387,14 @@ The image can be encoded as a base64 string:
 
 ![Liver Image](https://imgur.com/y88u5kB)
 
-> import base64
-> import io
-> # Convert image to byte stream
-> b = io.BytesIO()
-> image.save(b, 'jpeg')
-> im_bytes = b.getvalue()
-> # encode using base64
-> img = base64.b64encode(im_bytes)
+`import base64`
+`import io`
+`# Convert image to byte stream`
+`b = io.BytesIO()`
+`image.save(b, 'jpeg')`
+`im_bytes = b.getvalue()`
+`# encode using base64`
+`img = base64.b64encode(im_bytes)`
 
 byte string:
 
@@ -414,18 +414,18 @@ Logging can be done in AWS and you can see the logs on the Monitor tab of the La
 
 My code is as follows:
 
-> import json
-> import logging
-> logger = logging.getLogger()
-> logger.setLevel(logging.INFO)
+`import json`
+`import logging`
+`logger = logging.getLogger()`
+`logger.setLevel(logging.INFO)`
 
-> def lambda_handler(event, context):
->     # TODO implement
->     logger.info(event)
->     return {
->         'statusCode': 200,
->         'body': json.dumps({'prediction': 1})
->     }
+`def lambda_handler(event, context):`
+     `# TODO implement`
+     `logger.info(event)`
+     `return {`
+         `'statusCode': 200,`
+         `'body': json.dumps({'prediction': 1})`
+     `}`
 
 So it prints the data in the http request, contained in "event", to the logs.
 
