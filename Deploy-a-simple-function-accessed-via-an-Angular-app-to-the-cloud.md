@@ -387,18 +387,14 @@ The image can be encoded as a base64 string:
 
 ![Liver Image](https://imgur.com/y88u5kB)
 
-Python
-
-import base64
-import io
-# Convert image to byte stream
-b = io.BytesIO()
-image.save(b, 'jpeg')
-im_bytes = b.getvalue()
-# encode using base64
-img = base64.b64encode(im_bytes)
-
-TypeScript
+> import base64
+> import io
+> # Convert image to byte stream
+> b = io.BytesIO()
+> image.save(b, 'jpeg')
+> im_bytes = b.getvalue()
+> # encode using base64
+> img = base64.b64encode(im_bytes)
 
 byte string:
 
