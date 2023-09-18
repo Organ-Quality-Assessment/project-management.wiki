@@ -381,6 +381,62 @@ Click deploy and then invoke the function again:
 
 Much easier!
 
+Now let's make it more complicated. We want to send an image in the http POST request and the function to process that image. Let's say it should return height, width and number of pixels.
+
+The image can be encoded as a base64 string:
+
+![Liver Image](https://imgur.com/y88u5kB)
+
+Python
+
+import base64
+import io
+# Convert image to byte stream
+b = io.BytesIO()
+image.save(b, 'jpeg')
+im_bytes = b.getvalue()
+# encode using base64
+img = base64.b64encode(im_bytes)
+
+TypeScript
+
+byte string:
+
+> b'/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAs...
+> ...5FKWyM0rhYstOAKgefmq7vxVdpcE07hYtGQnrS+YiDnGap+ftHX8arTXQVevNCHY//9k='
+
+And decoded as follows:
+
+Python 
+`load_bytes = io.BytesIO(base64.b64decode(byte_string.encode('utf-8')))`
+
+Call the function from the command line with:
+
+`curl -X "POST" -H "Content-Type: application/json" https://4fjxhtevbebav6t4tyuc7dvspi0daufk.lambda-url.eu-west-2.on.aws/ -d '{"data": "'$img'"}'`
+
+Logging can be done in AWS and you can see the logs on the Monitor tab of the Lambda function.
+
+My code is as follows:
+
+import json
+import logging
+logger = logging.getLogger()
+logger.setLevel(logging.INFO)
+
+def lambda_handler(event, context):
+    # TODO implement
+    logger.info(event)
+    return {
+        'statusCode': 200,
+        'body': json.dumps({'prediction': 1})
+    }
+
+So it prints the data in the http request, contained in "event", to the logs.
+
+To use numpy (and other libraries which are not available by default) in a lambda function you need to use the layers functionality in AWS. There is a standard AWS provided layer: AWSSDKPandas-Python311.
+
+
+
 ## Azure
 
 Azure Functions is the way to create a simple severless function in Azure.
