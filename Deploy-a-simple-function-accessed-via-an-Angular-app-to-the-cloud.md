@@ -418,18 +418,18 @@ Logging can be done in AWS and you can see the logs on the Monitor tab of the La
 
 My code is as follows:
 
-import json
-import logging
-logger = logging.getLogger()
-logger.setLevel(logging.INFO)
+> import json
+> import logging
+> logger = logging.getLogger()
+> logger.setLevel(logging.INFO)
 
-def lambda_handler(event, context):
-    # TODO implement
-    logger.info(event)
-    return {
-        'statusCode': 200,
-        'body': json.dumps({'prediction': 1})
-    }
+> def lambda_handler(event, context):
+>     # TODO implement
+>     logger.info(event)
+>     return {
+>         'statusCode': 200,
+>         'body': json.dumps({'prediction': 1})
+>     }
 
 So it prints the data in the http request, contained in "event", to the logs.
 
