@@ -28,7 +28,7 @@
 ## Model Deployment
 
 - [[Model Deployment Guide]]
-- [[Deploy a simple, serverless function accessed via an Angular app to the cloud]]
+- [[Deploy a simple, serverless function accessed via HTTP to the cloud]]
 - [[Data Science Model Deployment in Oracle]]
 
 ## Model Documentation
