@@ -28,7 +28,7 @@ Open a PowerShell console as Administrator & run the following command:
 
 Use Ubuntu Linux machine on Windows & install Fn
 
-`curl -LSs https://raw.githubusercontent.com/fnproject/cli/master/install | sh`
+`curl -LSs https://raw.githubusercontent.com/fnproject/cli/master/install | sh\n`
 
 Start Fn server:
 
