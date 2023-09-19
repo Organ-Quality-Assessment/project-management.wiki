@@ -28,7 +28,7 @@ Open a PowerShell console as Administrator & run the following command:
 
 Use Ubuntu Linux machine on Windows & install Fn
 
-`curl -LSs https://raw.githubusercontent.com/fnproject/cli/master/install | sh\n`
+`curl -LSs https://raw.githubusercontent.com/fnproject/cli/master/install | sh`
 
 Start Fn server:
 
@@ -62,28 +62,28 @@ This creates a directory 'pythonfn' with 3 files:
 
 Edit your python function to do something basic - mine generates a random number between 1 and 4
 
-> import io
-> import json
-> import logging
-> import random
->
-> from fdk import response
->
->
-> def handler(ctx, data: io.BytesIO = None):
->     name = "Random"
->     try:
->         body = json.loads(data.getvalue())
->         name = body.get("name")
->     except (Exception, ValueError) as ex:
->         logging.getLogger().info('error parsing json payload: ' + str(ex))
->
->     logging.getLogger().info("Inside Python Random function")
->     return response.Response(
->         ctx, response_data=json.dumps(
->             {"message": random.randint(1,4)}),
->         headers={"Content-Type": "application/json"}
->     )
+```
+import io
+import json
+import logging
+import random
+
+from fdk import response
+
+def handler(ctx, data: io.BytesIO = None):
+    name = "Random"
+    try:
+        body = json.loads(data.getvalue())
+        name = body.get("name")
+    except (Exception, ValueError) as ex:
+        logging.getLogger().info('error parsing json payload: ' + str(ex))
+        logging.getLogger().info("Inside Python Random function")
+    return response.Response(
+        ctx, response_data=json.dumps(
+            {"message": random.randint(1,4)}),
+        headers={"Content-Type": "application/json"}
+    )
+```
 
 ### Create an app
 
@@ -136,22 +136,26 @@ Which gives the same result:
 
 The code in the Angular app that calls the model looks like this:
 
-`let modelUrl = 'http://localhost:8080/invoke/01HAFWF12MNG8G00GZJ0000002'`
+```
+let modelUrl = 'http://localhost:8080/invoke/01HAFWF12MNG8G00GZJ0000002'
 
-`return this.http.post(modelUrl, base64result, {headers: headers})`
+return this.http.post(modelUrl, base64result, {headers: headers})
 
-`.subscribe({...})`
+.subscribe({...})
+```
 
 First, need to modify our function to have the expected return fields in the http response.
 
-> {
->               "name" : xxx,
->               "prediction": xxx,
->               "R": xxx,
->               "G": xxx,
->               "B": xxx,
->               "rbg_feature": xxx,
-> }
+```
+{
+              "name" : xxx,
+              "prediction": xxx,
+              "R": xxx,
+              "G": xxx,
+              "B": xxx,
+              "rbg_feature": xxx,
+}
+```
 
 `response_data=json.dumps(
             {"name": "Random", "prediction": random.randint(1,4), "R": 142, "G": 98, "B": 64, "rgb_feature": -0.02})`
@@ -223,11 +227,13 @@ Verify your set up by listing applications in the compartment:
 
 `fn list apps`
 
-> NAME                    ID
-> fm_run_kidney_LR_model  ocid1.fnapp.oc1.uk-london-1.aaaaaaaajejihlrrn4frrsox5hyaofwvbbfwnkpnuxsts452rq2htbxln4ra
-> fn_test                 ocid1.fnapp.oc1.uk-london-1.aaaaaaaan2jfmwoxy2ls6vorc2z7z4c5vrxbu5k6pvcegdyrk6lb5stahjoq
-> random                  ocid1.fnapp.oc1.uk-london-1.aaaaaaaabwum4s5chqropyqvmhwhrxsklnflogxrefmfwohkq5ib6ldngg2a
-> watch-bucket            ocid1.fnapp.oc1.uk-london-1.aaaaaaaaifacxzufv3mk2c5br5aatqer5az5gqjjlgmbnfpsxwnd6ahnwgbq
+```
+NAME                    ID
+fm_run_kidney_LR_model  ocid1.fnapp.oc1.uk-london-1.aaaaaaaajejihlrrn4frrsox5hyaofwvbbfwnkpnuxsts452rq2htbxln4ra
+fn_test                 ocid1.fnapp.oc1.uk-london-1.aaaaaaaan2jfmwoxy2ls6vorc2z7z4c5vrxbu5k6pvcegdyrk6lb5stahjoq
+random                  ocid1.fnapp.oc1.uk-london-1.aaaaaaaabwum4s5chqropyqvmhwhrxsklnflogxrefmfwohkq5ib6ldngg2a
+watch-bucket            ocid1.fnapp.oc1.uk-london-1.aaaaaaaaifacxzufv3mk2c5br5aatqer5az5gqjjlgmbnfpsxwnd6ahnwgbq
+```
 
 ## Create, Deploy and Invoke your function
 
@@ -345,6 +351,7 @@ Create a new Lambda funtion - give it a name "randomfn", an architecture "x86_64
 
 By default, it looks like this:
 
+```
 import json
 
 def lambda_handler(event, context):
@@ -353,6 +360,7 @@ def lambda_handler(event, context):
         'statusCode': 200,
         'body': json.dumps('Hello from Lambda!')
     }
+```
 
 Create a URL to call the function under Configuration.
 
@@ -387,14 +395,16 @@ The image can be encoded as a base64 string:
 
 ![Liver Image](https://imgur.com/y88u5kB)
 
-`import base64`
-`import io`
-`# Convert image to byte stream`
-`b = io.BytesIO()`
-`image.save(b, 'jpeg')`
-`im_bytes = b.getvalue()`
-`# encode using base64`
-`img = base64.b64encode(im_bytes)`
+```
+import base64
+import io
+# Convert image to byte stream
+b = io.BytesIO()
+image.save(b, 'jpeg')
+im_bytes = b.getvalue()
+# encode using base64
+img = base64.b64encode(im_bytes)
+```
 
 byte string:
 
