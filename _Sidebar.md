@@ -30,6 +30,7 @@
 - [[Model Deployment Guide]]
 - [[Deploy a simple, serverless function accessed via HTTP to the cloud]]
 - [[Data Science Model Deployment in Oracle]]
+- [[Fn Server with SSL]]
 
 ## Model Documentation
 
