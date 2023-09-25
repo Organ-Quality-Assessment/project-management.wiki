@@ -27,16 +27,23 @@ Create new docker group:
 `sudo groupadd docker`
 
 Before adding user to docker group:
+
 `getent group docker`
+
 > docker:x:991:
+
 `awk -F':' '/docker/{print $4}' /etc/group`
 
 `sudo usermod -aG docker ec2-user`
 
 After adding user to docker group:
+
 `getent group docker`
+
 > docker:x:991:ec2-user
+
 `awk -F':' '/docker/{print $4}' /etc/group`
+
 > ec2-user
 
 `sudo service docker restart`
