@@ -58,6 +58,23 @@ or
 `fn start`
 ctrl-Z followed by `bg`
 
+# Deploy to remote server
+
+Create context:
+
+`fn create context aws-ec2-prod --api-url https://fnserver.orqa.uk --registry robinnandi`
+
+You can call the context whatever you like - I have gone for aws-ec2-prod. The api-url should be the URL of your server. The registry should correspond to your docker hub username.
+
+Now you can deploy from your local machine without having to log in to the remote server.
+
+To see a list of the contexts:
+
+`fn list context`
+
+To switch context:
+
+`fn use aws-ec2-prod`
 
 
 
