@@ -2,7 +2,7 @@ The issue with the Fn Server that I have running on AWS is that it doesn't use H
 
 ![image](https://github.com/Organ-Quality-Assessment/project-management/assets/770039/28e15f42-9673-483b-a649-ecb7e8197071)
 
-The issue is that the page (orqa-client) is using HTTPS while the model (Fn Server) is using HTTP.
+The issue is that the web page (orqa-client) is using HTTPS while the model (Fn Server), which the web page calls, is using HTTP.
 
 While the app works locally (http://localhost), it does not work on the website (https://transplant-dev.orqa.uk). As a side note, it is nice that you can just push to the dev or main branch of orqa-client and the app automatically updates through GitHub actions. We should do something similar for Fn Server when these have been set up. 
 
