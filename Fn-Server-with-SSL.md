@@ -10,4 +10,49 @@ We need to put the dev Fn Server and the prod Fn Server behind HTTPS.
 
 I have looked into Caddy to achieve this (https://caddyserver.com/). Could also go with the approach taken with Strapi on Oracle, where we have set up nginx and certbot as containers on the Strapi compute instance. Caddy looks nice because it auto-renews the Let's Encrypt SSL certificate.
 
+Install docker & log in to docker.
+
+`sudo service docker start`
+
+![image](https://github.com/Organ-Quality-Assessment/project-management/assets/770039/b5545022-073a-4acf-b730-50f104f988d2)
+
+The service is active (running) but it says docker.service disabled.
+
+`fn start` gives the following error:
+
+![image](https://github.com/Organ-Quality-Assessment/project-management/assets/770039/b8e53177-e7fb-4c7f-a5e5-5244a9a640f2)
+
+Create new docker group:
+
+`sudo groupadd docker`
+
+Before adding user to docker group:
+`getent group docker`
+docker:x:991:
+`awk -F':' '/docker/{print $4}' /etc/group`
+
+`sudo usermod -aG docker ec2-user`
+
+After adding user to docker group:
+`getent group docker`
+docker:x:991:ec2-user
+`awk -F':' '/docker/{print $4}' /etc/group`
+ec2-user
+
+`sudo service docker restart`
+
+`sudo service docker status`
+
+`fn start` and run in the background. This means that the service is still running when you disconnect from the server.
+
+You can do this by:
+`fn start &`
+or
+`fn start`
+ctrl-Z followed by `bg`
+
+
+
+
+
 
