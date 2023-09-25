@@ -74,7 +74,7 @@ To see a list of the contexts:
 
 To switch context:
 
-`fn use aws-ec2-prod`
+`fn use context aws-ec2-prod`
 
 
 
