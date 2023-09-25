@@ -1,0 +1,13 @@
+The issue with the Fn Server that I have running on AWS is that it doesn't use HTTPS, so when I connect via the browser I get the following error (you can right-click on the browser page and click Inspect and select the Console tab to see the errors):
+
+![image](https://github.com/Organ-Quality-Assessment/project-management/assets/770039/28e15f42-9673-483b-a649-ecb7e8197071)
+
+The issue is that the page (orqa-client) is using HTTPS while the model (Fn Server) is using HTTP.
+
+While the app works locally (http://localhost), it does not work on the website (https://transplant-dev.orqa.uk). As a side note, it is nice that you can just push to the dev or main branch of orqa-client and the app automatically updates through GitHub actions. We should do something similar for Fn Server when these have been set up. 
+
+We need to put the dev Fn Server and the prod Fn Server behind HTTPS.
+
+I have looked into Caddy to achieve this (https://caddyserver.com/). Could also go with the approach taken with Strapi on Oracle, where we have set up nginx and certbot as containers on the Strapi compute instance. Caddy looks nice because it auto-renews the Let's Encrypt SSL certificate.
+
+
