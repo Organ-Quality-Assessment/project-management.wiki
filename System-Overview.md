@@ -22,4 +22,4 @@ Models have been built to assess organ quality using a database of images and th
 
 # Web/ App portal
 
-The application will be available to surgeons as a web portal, an Android app or an iOS app.
+The application will be available to surgeons as a website, an Android app or an iOS app.
