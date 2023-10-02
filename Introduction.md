@@ -1,4 +1,4 @@
-This document describes the design of the OrQA software application. It contains the following sections:
+This document describes the design of the OrQA (Organ Quality Assessment) software application. It contains the following sections:
 
 * System Overview - Describes what the application does
 * Design Considerations - Outlines the constraints that could have an impact on the design
