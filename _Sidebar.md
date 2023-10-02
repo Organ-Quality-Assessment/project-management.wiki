@@ -25,12 +25,17 @@
 - [[Model Development Guide]]
 - [[Functions for Oracle Notebooks and Machine Learning]]
 
+
+## Design Document
+
+
 ## Model Deployment
 
 - [[Model Deployment Guide]]
 - [[Deploy a simple, serverless function accessed via HTTP to the cloud]]
 - [[Data Science Model Deployment in Oracle]]
 - [[Fn Server with SSL]]
+
 
 ## Model Documentation
 
