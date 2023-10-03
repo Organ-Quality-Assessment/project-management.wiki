@@ -32,6 +32,18 @@ What are the advantages of the chosen algorithm?
 
 What are the potential issues or limitations with the chosen algorithm?
 
+# Model Training Results
+
+What are the model training results?
+
+Make sure these are reproducible by a reviewer.
+
+# Model Test Results
+
+What are the model test results?
+
+Make sure these are reproducible by a reviewer.
+
 # Model performance
 
 How is the model performance assessed?
