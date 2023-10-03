@@ -1,0 +1,1 @@
+This section provides a high-level overview of how the functionality and requirements are assigned to system components.
