@@ -1,0 +1,1 @@
+This section contains a detailed description of the components outlined in the System Architecture section.
