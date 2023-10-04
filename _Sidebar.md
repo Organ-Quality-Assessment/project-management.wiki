@@ -18,6 +18,7 @@
 - [[Deployment]]
 - [[Strapi, Nginx and Certbot]]
 - [[Connecting to an Oracle compute instance via SSH]]
+- [[Caddy web server]]
 
 
 ## Model Development
