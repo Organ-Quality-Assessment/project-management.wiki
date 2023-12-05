@@ -49,7 +49,7 @@ liverfn <-- directory containing your Fn Project function
     requirements.txt <-- python package versions required by the model
     template.py <-- python module containing the feature extraction and inference function 
 ```
-The func.py should not need to be changed when the model is updated. It should contain the outline of the steps that all models require i.e. unpack image, extract features, call inference function. The feature extraction and the inference function should be imported from another module. 
+The func.py should not need to be changed when the model is updated. It should contain the outline of the steps that all models require i.e. unpack image, extract features, call inference function. The feature extraction and the inference function should be imported from another module (template.py). 
 
 ## How does model deployment work on orqa
 
@@ -60,7 +60,17 @@ In our case, the function we want to deploy is:
 
 The python code needs to be written in the form of an Fn Project function.
 
-The image is sent an a base64 encrypted string with a POST request to the function URL.
+You can deploy the model locally for testing:
+
+`fn deploy --app pythonapp`
+
+Test that the function works as expected (see section below).
+
+Once you are happy your model is working correctly, you can deploy to the fn server (dev) by pushing to the dev branch on github.
+
+`git push origin dev` 
+
+The push to dev automatically triggers a github action which deploys the function to the fn server.
 
 ## Steps to deploy a model
 
@@ -78,13 +88,65 @@ Clone the repository:
 
 Make your changes to the model. For this example, we will modify the inference function to add 0.6 rather than 0.5 to the model score.
 
-Deploy the function locally to check that it works. Type the following command from within the directory of the function to be deployed:
+List the fn apps locally:
+
+`fn list apps`
+
+If there are no apps, create one:
+
+`fn create app pythonapp`
+
+List the functions within your app:
+
+`fn list functions pythonapp`
+
+If you have just created your app, there will be no function in it yet.
+
+Deploy the liverfn function locally to check that it works. Type the following command from within the directory of the function to be deployed:
 
 `fn deploy --app pythonapp`
 
-List the functions in your pythonapp:
+Now list the functions within your app again & you should see liverfn:
 
-fn list 
+`fn list functions pythonapp`
 
-## Testing your model
+```
+NAME            IMAGE                           ID
+kidneyfn        robinnandi/kidneyfn:0.0.20      01HET0E8AJNG8G00GZJ000001K
+liverfn         robinnandi/liverfn:0.0.28       01HE5GXNQ2NG8G00GZJ0000002
+```
+
+Inspect the liverfn function to find its URL:
+
+`fn inspect function pythonapp liverfn`
+
+```
+{
+        "annotations": {
+                "fnproject.io/fn/invokeEndpoint": "http://fnserver.orqa.uk:443/invoke/01HE5GXNQ2NG8G00GZJ0000002"
+        },
+        "app_id": "01HE5GTQ66NG8G00GZJ0000001",
+        "created_at": "2023-11-01T13:24:47.458Z",
+        "id": "01HE5GXNQ2NG8G00GZJ0000002",
+        "idle_timeout": 30,
+        "image": "robinnandi/liverfn:0.0.28",
+        "memory": 1024,
+        "name": "liverfn",
+        "timeout": 30,
+        "updated_at": "2023-11-10T10:20:15.875Z"
+}
+```
+
+You have now deployed your function locally and are ready to test that it works.
+
+## Testing your model deployment locally
+
+There are two options for testing your function deployment locally.
+
+* Option 1: Use curl to call the function and pass the image as an encoded string in the POST request
+* Option 2: Use the orqa client running locally to upload an image
+
+### Option 1
+
+Convert the image you want to use for this test into a base64 encoded string.
 
