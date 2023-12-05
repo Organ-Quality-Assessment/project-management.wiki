@@ -148,7 +148,77 @@ There are two options for testing your function deployment locally.
 
 ### Option 1
 
-Convert the image you want to use for this test into a base64 encoded string.
+Convert the image you want to use for this test into a base64 encoded string using the follwing python code:
+
+```
+import os
+import io
+import base64
+import json
+
+filename = "Liver - 0017 - 02- anterior"
+infile = os.path.join("C:\\Users\\plant\\Documents", filename + ".jpg")
+outfile = os.path.join("C:\\Users\\plant\\Documents", "encodedStr" + filename + ".json")
+
+image_file = open(infile, 'rb')
+image_data = io.BytesIO(image_file.read())
+im_bytes = image_data.getvalue()
+encoded_image = base64.b64encode(im_bytes).decode('utf-8')
+
+f = open(outfile, 'w')
+f.write(json.dumps({"data": encoded_image}))
+f.close()
+```
+
+Call the function from the command line using curl and passing your "encodedStr.json" file as data.
+
+curl -X "POST"
+
+### Option 2
+
+Clone the orqa-client repository:
+
+`git clone git@github.com:Organ-Quality-Assessment/orqa-client.git`
+
+Go into the repo:
+
+`cd orqa-client`
+
+Switch to the dev branch:
+
+`git checkout dev`
+
+Install node (via nvm)
+
+If you are on Windows, download & install Node Version Manager (nvm) from here: https://github.com/coreybutler/nvm-windows#readme
+
+If you are on Mac or Linux, you can install it using a script with curl or wget:
+
+`curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.38.0/install.sh | bash`
+
+`wget -qO- https://raw.githubusercontent.com/nvm-sh/nvm/v0.38.0/install.sh | bash`
+
+Install node v20 using nvm:
+
+nvm install 20.9.0
+
+Check the node version:
+
+`node --version`
+
+Install yarn package manager:
+
+`npm install yarn`
+
+Run the orqa client application:
+
+`yarn start`
+
+Navigate to `http://localhost:4200/` in your browser to use the application.
+
+Temporarily edit the `src/app/environments/environment.ts` file to contain your local model deployment URL for testing.
+
+Try uploading images to the orqa client and check you get the results you expect.
 
 ## Pushing your model to github
 
