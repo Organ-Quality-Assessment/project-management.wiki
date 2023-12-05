@@ -150,3 +150,26 @@ There are two options for testing your function deployment locally.
 
 Convert the image you want to use for this test into a base64 encoded string.
 
+## Pushing your model to github
+
+Once you have tested your model deployment locally and are happy that it functions as expected, you are ready to deploy to the fn server.
+
+This is done by pushing your code to the dev branch of your model repository. A github action is then automatically triggered to deploy to fn server.
+
+Check which files you have changed within your model repo:
+
+`git status`
+
+Add any changed files to be staged for commit:
+
+`git add func.py`
+
+Commit the changes:
+
+`git commit -m "changed func.py"`
+
+Push the changes to the dev branch:
+
+`git push dev origin`
+
+The model will take a couple of minutes to deploy. It will then be available on the dev version of the orqa app (https://transplant-dev.orqa.uk/).
