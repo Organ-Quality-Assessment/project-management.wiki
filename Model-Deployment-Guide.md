@@ -86,7 +86,7 @@ Clone the repository:
 
 `git clone git@github.com:Organ-Quality-Assessment/liverfn.git`
 
-Make your changes to the model. For this example, we will modify the inference function to add 0.6 rather than 0.5 to the model score.
+Make your changes to the model.
 
 List the fn apps locally:
 
