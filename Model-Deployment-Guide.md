@@ -262,7 +262,7 @@ Check which files you have changed within your model repo:
 
 Add any changed files to be staged for commit:
 
-`git add func.py`
+`git add .`
 
 Commit the changes:
 
