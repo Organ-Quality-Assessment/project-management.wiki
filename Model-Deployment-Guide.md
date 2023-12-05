@@ -82,7 +82,7 @@ The python code needs to be written in the form of an Fn Project function.
 
 You can deploy the model locally for testing:
 
-`fn deploy --app pythonapp`
+`fn --verbose deploy --app pythonapp --local`
 
 Test that the function works as expected (see section below).
 
