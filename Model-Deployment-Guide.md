@@ -36,7 +36,27 @@ Docker is used to containerise the functions so that they will run the same wher
 
 Create an app:
 
-fn 
+`fn create app pythonapp`
+
+List functions in app:
+
+`fn list functions pythonapp`
+
+Inspect a function:
+
+`fn inspect function pythonapp liverfn`
+
+List contexts:
+
+`fn list contexts`
+
+Switch context:
+
+`fn use context default`
+
+Deploy function locally:
+
+`fn --verbose deploy --app pythonapp --local`
 
 ## Model Structure
 
