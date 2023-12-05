@@ -1,113 +1,66 @@
 # Model Deployment Guide
 
-After you store a model in the model catalog, it can be deployed as an HTTP endpoint using the model deployments resource. 
+Models are deployed as serverless functions using Fn Project (https://fnproject.io/). This page is a guide on how to deploy models on orqa.
 
-Ensure that you have created the necessary [policies, authentication, and authorization](https://docs.oracle.com/en-us/iaas/data-science/using/model-dep-policies-auth.htm#model_dep_policies_auth) for model deployments.
+## How to install Fn Project
 
-Consider using a [custom container](https://docs.oracle.com/en-us/iaas/data-science/using/mod-dep-byoc.htm#construct-container) when creating a model deployment.
+Prerequisites:
+* Docker Desktop (https://www.docker.com/products/docker-desktop/)
+* Docker Hub account (https://hub.docker.com/)
 
-You can create and run model deployments using the OCI Console, OCI Python SDK, or the OCI CLI.
+Windows/ Mac/ Linux
 
-## Create bucket for conda environment
+On Windows, enable Windows Subsystem for Linux (WSL) which allows you access a Linux terminal on Windows.
 
-Navigate to Buckets in the Oracle cloud menu and create a new bucket under the Data Science compartment to host your conda environment.
+Open a shell terminal
 
-![image](https://github.com/Organ-Quality-Assessment/project-management/assets/770039/e15a91cb-d417-403b-826f-2963a8479414)
+`curl -LSs https://raw.githubusercontent.com/fnproject/cli/master/install | sh`
 
-Save your environment to the newly created bucket:
+This will download and execute a shell script to install Fn Project.
 
-`odsc conda init -b <your-bucket-name>  -n <your-tenancy-namespace> # replace with your values. 
-odsc conda publish -s <env-slug> # use the slug name of the environment you want to publish. `
+The fn server can be started using:
 
-You can find the tenancy namespace by clicking on the bucket and looking at the Bucket Information.
+`fn start`
 
-The slug defines the conda environment you are using, e.g. tensorflow28_p38_cpu_v1.
+You can find more info on the Fn Project Quick Start guide: https://github.com/fnproject/fn#quickstart
 
-## Create model artefact
+## What is Fn Project
 
-Dump model to a joblib file:
+Fn Project allows you to deploy functions to be called using a POST request to a URL.
 
-`from joblib import dump
+Functions can be deployed locally (on your computer) or to the Fn Server (on the cloud).
 
-dump(clf, os.path.join(path_to_rf_artifact, "rf.joblib"))`
+Docker is used to containerise the functions so that they will run the same wherever they are deployed. In particular, they will have a specified version of python and python packages.
 
-A model artefact must contain a "score.py" file which includes a load_model() function and a predict() function.
+## Model Structure
 
-You can use the following code to create the model artefact:
+The structure of a Fn Project function in Python is:
 
-`%%writefile {path_to_rf_artifact}/score.py
+liverfn <-- directory containing your Fn Project function
+    func.py <-- python code which is executed when the function is called
+    func.yaml <-- metadata for the function
+    requirements.txt <-- python package versions required by the model 
 
-import json
-import os
-from joblib import load
-import pandas as pd
-import io
-import logging 
+The func.py should not need to be changed when the model is updated. It should contain the outline of the steps that all models require i.e. unpack image, extract features, call inference function. The feature extraction and the inference function should be imported from another module. 
 
-# logging configuration - OPTIONAL 
-logging.basicConfig(format='%(name)s - %(levelname)s - %(message)s', level=logging.INFO)
-logger_pred = logging.getLogger('model-prediction')
-logger_pred.setLevel(logging.INFO)
-logger_feat = logging.getLogger('input-features')
-logger_feat.setLevel(logging.INFO)
+## How does model deployment work on orqa
 
-"""
-   Inference script. This script is used for prediction by scoring server when schema is known.
-"""
+In our case, the function we want to deploy is the inference function:
+* Input: Image of a Liver or Kidney
+* Process: Open image, extract features and run inference function
+* Output: Predicted Score, RGB values
 
+The python code needs to be written in the form of an Fn Project function.
 
-def load_model():
-    """
-    Loads model from the serialized format
+The image is sent an a base64 encrypted string with a POST request to the function URL.
 
-    Returns
-    -------
-    model:  a model instance on which predict API can be invoked
-    """
-    model_dir = os.path.dirname(os.path.realpath(__file__))
-    contents = os.listdir(model_dir)
-    model_file_name = "rf.joblib"
-    # TODO: Load the model from the model_dir using the appropriate loader
-    # Below is a sample code to load a model file using `cloudpickle` which was serialized using `cloudpickle`
-    # from cloudpickle import cloudpickle
-    if model_file_name in contents:
-        with open(os.path.join(os.path.dirname(os.path.realpath(__file__)), model_file_name), "rb") as file:
-            model = load(file) # Use the loader corresponding to your model file.
-    else:
-        raise Exception('{0} is not found in model directory {1}'.format(model_file_name, model_dir))
-    
-    return model
+## Steps to deploy a model
 
+If you are deploying a new model, you should create a new repository within the orqa github organisation. Automated deployment will have to be set up using github actions for each new repository.
 
-def predict(data, model=load_model()) -> dict:
-    """
-    Returns prediction given the model and data to predict
+If you are deploying changes to an existing model, the repository should already exist.
 
-    Parameters
-    ----------
-    model: Model instance returned by load_model API
-    data: Data format as expected by the predict API of the core estimator. For eg. in case of sckit models it could be numpy array/List of list/Panda DataFrame
+Clone the repository to your 
 
-    Returns
-    -------
-    predictions: Output from scoring server
-        Format: { 'prediction': output from `model.predict` method }
+## Testing your model
 
-    """
-    assert model is not None, "Model is not loaded"
-    X = pd.read_json(io.StringIO(data)) if isinstance(data, str) else pd.DataFrame.from_dict(data)
-    preds = model.predict(X).tolist()
-    # to logging service: 
-    logger_pred.info(preds)
-    logger_feat.info(X)
-    return { 'prediction': preds }`
-
-Now save the model artefact to the model catalogue:
-
-`catalog_entry = artifact.save(display_name='sklearn-rf-2', 
-              description='A model to test model deployment')`
-
-## Deploy the model
-
-
-![image](https://github.com/Organ-Quality-Assessment/project-management/assets/770039/43308350-6e98-468a-97a6-28881ceddbd1)
