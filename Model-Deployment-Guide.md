@@ -172,7 +172,7 @@ f.close()
 
 Call the function from the command line using curl and passing your "encodedStr.json" file as data.
 
-curl -X "POST"
+`curl -X "POST" -H "Content-Type: application/json" http://localhost:8080/invoke/01DJRP8FT8NG8G00GZJ0000002 -d @encodedStr.json`
 
 ### Option 2
 
@@ -243,3 +243,11 @@ Push the changes to the dev branch:
 `git push dev origin`
 
 The model will take a couple of minutes to deploy. It will then be available on the dev version of the orqa app (https://transplant-dev.orqa.uk/).
+
+## Common errors
+
+* Have you typed the command correctly?
+
+* Is docker desktop running?
+
+* Have you started fn server locally with `fn start`?
