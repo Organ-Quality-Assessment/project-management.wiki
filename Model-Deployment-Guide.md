@@ -161,6 +161,8 @@ You have now deployed your function locally and are ready to test that it works.
 
 ## Testing your model deployment locally
 
+You should test your model deployment is working locally before deploying to the server.
+
 There are two options for testing your function deployment locally.
 
 * Option 1: Use curl to call the function and pass the image as an encoded string in the POST request
