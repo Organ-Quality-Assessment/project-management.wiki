@@ -222,7 +222,9 @@ If you are on Mac or Linux, you can install it using a script with curl or wget:
 
 `wget -qO- https://raw.githubusercontent.com/nvm-sh/nvm/v0.38.0/install.sh | bash`
 
-Install node v20 using nvm:
+Using VScode open the orqa-client repo folder.
+
+From the terminal within VSCode, install node v20 using nvm:
 
 nvm install 20.9.0
 
