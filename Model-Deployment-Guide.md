@@ -58,7 +58,7 @@ Deploy function locally:
 
 `fn --verbose deploy --app pythonapp --local`
 
-## Model Structure
+## Structure of an Fn Project function
 
 The structure of a Fn Project function in Python is:
 ```
