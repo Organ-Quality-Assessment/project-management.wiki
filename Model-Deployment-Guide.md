@@ -35,12 +35,12 @@ Docker is used to containerise the functions so that they will run the same wher
 ## Model Structure
 
 The structure of a Fn Project function in Python is:
-
+```
 liverfn <-- directory containing your Fn Project function
     func.py <-- python code which is executed when the function is called
     func.yaml <-- metadata for the function
     requirements.txt <-- python package versions required by the model 
-
+```
 The func.py should not need to be changed when the model is updated. It should contain the outline of the steps that all models require i.e. unpack image, extract features, call inference function. The feature extraction and the inference function should be imported from another module. 
 
 ## How does model deployment work on orqa
