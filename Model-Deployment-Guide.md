@@ -124,7 +124,7 @@ If you have just created your app, there will be no function in it yet.
 
 Deploy the liverfn function locally to check that it works. Make sure docker desktop is running. Type the following command from within the directory of the function to be deployed:
 
-`fn deploy --app pythonapp`
+`fn --verbose deploy --app pythonapp --local`
 
 Now list the functions within your app again & you should see liverfn:
 
