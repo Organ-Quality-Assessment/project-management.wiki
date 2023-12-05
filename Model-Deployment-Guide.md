@@ -123,17 +123,17 @@ Inspect the liverfn function to find its URL:
 ```
 {
         "annotations": {
-                "fnproject.io/fn/invokeEndpoint": "http://fnserver.orqa.uk:443/invoke/01HE5GXNQ2NG8G00GZJ0000002"
+                "fnproject.io/fn/invokeEndpoint": "http://localhost:8080/invoke/01HE373S1RNG8G00GZJ0000002"
         },
-        "app_id": "01HE5GTQ66NG8G00GZJ0000001",
-        "created_at": "2023-11-01T13:24:47.458Z",
-        "id": "01HE5GXNQ2NG8G00GZJ0000002",
+        "app_id": "01HE370HDRNG8G00GZJ0000001",
+        "created_at": "2023-10-31T15:54:52.856Z",
+        "id": "01HE373S1RNG8G00GZJ0000002",
         "idle_timeout": 30,
-        "image": "robinnandi/liverfn:0.0.28",
+        "image": "liverfn:0.0.25",
         "memory": 1024,
         "name": "liverfn",
         "timeout": 30,
-        "updated_at": "2023-11-10T10:20:15.875Z"
+        "updated_at": "2023-10-31T18:21:13.640Z"
 }
 ```
 
@@ -172,7 +172,11 @@ f.close()
 
 Call the function from the command line using curl and passing your "encodedStr.json" file as data.
 
-`curl -X "POST" -H "Content-Type: application/json" http://localhost:8080/invoke/01DJRP8FT8NG8G00GZJ0000002 -d @encodedStr.json`
+`curl -X "POST" -H "Content-Type: application/json" http://localhost:8080/invoke/01HE373S1RNG8G00GZJ0000002 -d @encodedStr.json`
+
+Which gives result:
+
+`{"prediction": 0.8049999999999999, "r": 104, "g": 66, "b": 59}`
 
 ### Option 2
 
