@@ -32,6 +32,12 @@ Functions can be deployed locally (on your computer) or to the Fn Server (on the
 
 Docker is used to containerise the functions so that they will run the same wherever they are deployed. In particular, they will have a specified version of python and python packages.
 
+## Fn commands
+
+Create an app:
+
+fn 
+
 ## Model Structure
 
 The structure of a Fn Project function in Python is:
@@ -47,7 +53,7 @@ The func.py should not need to be changed when the model is updated. It should c
 
 ## How does model deployment work on orqa
 
-In our case, the function we want to deploy is the inference function:
+In our case, the function we want to deploy is:
 * Input: Image of a Liver or Kidney
 * Process: Open image, extract features and run inference function
 * Output: Predicted Score, RGB values
@@ -62,7 +68,23 @@ If you are deploying a new model, you should create a new repository within the 
 
 If you are deploying changes to an existing model, the repository should already exist.
 
-Clone the repository to your 
+So far, we have 2 models and 2 corresponding repositories:
+* Liver model - liverfn
+* Kidney model - kidneyfn
+
+Clone the repository:
+
+`git clone git@github.com:Organ-Quality-Assessment/liverfn.git`
+
+Make your changes to the model. For this example, we will modify the inference function to add 0.6 rather than 0.5 to the model score.
+
+Deploy the function locally to check that it works. Type the following command from within the directory of the function to be deployed:
+
+`fn deploy --app pythonapp`
+
+List the functions in your pythonapp:
+
+fn list 
 
 ## Testing your model
 
