@@ -238,7 +238,7 @@ Check the node version:
 
 Install yarn package manager:
 
-`npm install yarn`
+`npm install yarn --global`
 
 Run the orqa client application:
 
