@@ -2,6 +2,15 @@
 
 Models are deployed as serverless functions using Fn Project (https://fnproject.io/). This page is a guide on how to deploy models on orqa.
 
+There are github actions set up to automatically deploy the models on a push to the dev branch of the model repositories.
+
+Currently we have two model repositories:
+
+* liverfn - Liver model
+* kidneyfn - Kidney model
+
+However, to test the models before deployment you should run them on your local machine first. This requires you to install Fn project and go through a few steps to make sure the model works as expected. This guide covers the details of how to do that.  
+
 ## How to install Fn Project
 
 Prerequisites:
