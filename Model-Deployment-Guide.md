@@ -12,7 +12,27 @@ Windows/ Mac/ Linux
 
 On Windows, enable Windows Subsystem for Linux (WSL) which allows you access a Linux terminal on Windows.
 
-Open a shell terminal
+### Install WSL on Windows (skip to next section if on Linux or Mac)
+
+Open a Powershell window as administrator.
+
+Type the command:
+
+`wsl --install`
+
+You will need to enable virtualization for the wsl install to work - it is installing a Linux virtual machine.
+
+On Windows 10 or 11 Pro this can be done with Hyper-V. Open Powershell as administrator and type the following command:
+
+`Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All`
+
+On Windows 10 or 11 Home Hyper-V is not available. WSL should still work after enabling virtualization in the BIOS.
+
+Reboot your computer and press F10 during the process to open the BIOS. Navigate to virtualisation option and change to "Enabled".
+
+### Install Fn Project
+
+Open a terminal and type the command:
 
 `curl -LSs https://raw.githubusercontent.com/fnproject/cli/master/install | sh`
 
