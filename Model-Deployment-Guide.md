@@ -9,7 +9,9 @@ Currently we have two model repositories:
 * liverfn - Liver model
 * kidneyfn - Kidney model
 
-However, to test the models before deployment you should run them on your local machine first. This requires you to install Fn project and go through a few steps to make sure the model works as expected. This guide covers the details of how to do that.  
+These repos are for the application of the model (or model inference). The code to build the model is contained in a separate repo.
+
+To test the models before deployment you should run them on your local machine first. This requires you to install Fn project and go through a few steps to make sure the model works as expected. This guide covers the details of how to do that.  
 
 ## How to install Fn Project
 
