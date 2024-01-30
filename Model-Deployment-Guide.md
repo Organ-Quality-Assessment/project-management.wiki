@@ -18,8 +18,7 @@ To test the models before deployment you should run them on your local machine f
 Prerequisites:
 * Docker Desktop (https://www.docker.com/products/docker-desktop/)
 * Docker Hub account (https://hub.docker.com/)
-
-Windows/ Mac/ Linux
+* Windows/ Mac/ Linux computer
 
 On Windows, enable Windows Subsystem for Linux (WSL) which allows you access a Linux terminal on Windows.
 
