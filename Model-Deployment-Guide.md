@@ -48,9 +48,17 @@ Open a terminal and type the command:
 
 This will download and execute a shell script to install Fn Project.
 
+Docker Desktop is required to run the fn server so open docker desktop and make sure you are logged in.
+
 The fn server can be started using:
 
 `fn start`
+
+If this does not work due to a docker error, you may need to enable wsl integration in docker desktop.
+
+Go to Settings > Resources > WSL Integration in Docker Decktop and enable Ubuntu access.
+
+You will need to close the linux terminal and open a new one, then fn start should work.
 
 You can find more info on the Fn Project Quick Start guide: https://github.com/fnproject/fn#quickstart
 
