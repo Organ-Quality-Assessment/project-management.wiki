@@ -21,6 +21,11 @@
 - [[Caddy web server]]
 - [[Firewall]]
 
+## AWS
+
+## Azure
+-[[Connect to Azure the from command line]]
+
 
 ## Model Development
 
