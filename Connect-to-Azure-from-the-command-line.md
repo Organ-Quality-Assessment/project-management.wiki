@@ -1,3 +1,5 @@
+## Install Az PowerShell module
+
 # Windows
 
 Open PowerShell with admin privileges & install PowerShellGet module.
@@ -14,7 +16,19 @@ Install the Az PowerShell module
 
 `Install-Module -Name Az -Repository PSGallery -Force`
 
-Close the PowerShell with admin privileges and open an ordinary powershell.
+## MacOS
+
+Install PowerShell version 7 or higher.
+
+Open a terminal and type `pwsh` to start PowerShell.
+
+Install the Az PowerShell module.
+
+`Install-Module -Name Az -Repository PSGallery -Force`
+
+## Linux
+
+# Connect to Azure
 
 Connect to your Azure account.
 
@@ -33,7 +47,3 @@ Select the subsciption you want to use. The name is "orqa" and the TenantId is "
 `Select-AzSubscription orqa`
 
 You are now connected!
-
-# Mac
-
-# Linux
