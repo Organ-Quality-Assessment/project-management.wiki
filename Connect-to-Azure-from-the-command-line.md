@@ -28,6 +28,8 @@ Install the Az PowerShell module.
 
 # Connect to Azure
 
+Open a PowerShell terminal.
+
 Connect to your Azure account.
 
 `Connect-AzAccount`
