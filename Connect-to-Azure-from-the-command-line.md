@@ -34,7 +34,7 @@ Connect to your Azure account.
 
 Type in your credentials to the window that opens to log in.
 
-In Newcastle University RSE team we have one Tenant Id and each project is a Subsciption within that Tenancy.
+In Newcastle University RSE team we have one Tenant Id and each project is a Subscription within that Tenancy.
 
 Get a list of subscriptions under your tenant id.
 
