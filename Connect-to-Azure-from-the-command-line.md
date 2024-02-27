@@ -16,7 +16,7 @@ Install the Az PowerShell module
 
 `Install-Module -Name Az -Repository PSGallery -Force`
 
-## MacOS
+## MacOS/ Linux
 
 Install PowerShell version 7 or higher.
 
@@ -25,8 +25,6 @@ Open a terminal and type `pwsh` to start PowerShell.
 Install the Az PowerShell module.
 
 `Install-Module -Name Az -Repository PSGallery -Force`
-
-## Linux
 
 # Connect to Azure
 
