@@ -1,6 +1,6 @@
-## Install Az PowerShell module
+# Install Az PowerShell module
 
-# Windows
+## Windows
 
 Open PowerShell with admin privileges & install PowerShellGet module.
 
