@@ -22,9 +22,10 @@
 - [[Firewall]]
 
 ## AWS
+-[[Connect to AWS from the command line]]
 
 ## Azure
--[[Connect to Azure the from command line]]
+-[[Connect to Azure from the command line]]
 
 
 ## Model Development
