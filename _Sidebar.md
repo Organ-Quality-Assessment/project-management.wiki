@@ -23,9 +23,11 @@
 
 ## AWS
 - [[Connect to AWS from the command line]]
+- [[User Management on AWS]]
 
 ## Azure
 - [[Connect to Azure from the command line]]
+- [[User Management on Azure]]
 
 
 ## Documentation Folder
