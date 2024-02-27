@@ -29,26 +29,9 @@
 - [[Connect to Azure from the command line]]
 - [[User Management on Azure]]
 
-
 ## Documentation
 
 - [[Documentation Folder]]
-
-## Model Development
-
-- [[Model Development Guide]]
-- [[Functions for Oracle Notebooks and Machine Learning]]
-
-
-## Design Document
-
-- [[Introduction]]
-- [[System Overview]]
-- [[Design Considerations]]
-- [[Technical Specifications]]
-- [[System Architecture]]
-- [[Detailed System Design]]
-- [[Glossary]]
 
 ## Model Deployment
 
@@ -56,10 +39,3 @@
 - [[Deploy a simple, serverless function accessed via HTTP to the cloud]]
 - [[Data Science Model Deployment in Oracle]]
 - [[Fn Server with SSL]]
-
-
-## Model Documentation
-
-- [[Random Model]]
-- [[Liver colour model version 1]]
-- [[Kidney colour model version 1]]
