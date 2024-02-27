@@ -1,3 +1,5 @@
+# Windows
+
 Open PowerShell with admin privileges & install PowerShellGet module.
 
 `Install-Module -Name PowerShellGet -Force`
@@ -31,3 +33,7 @@ Select the subsciption you want to use. The name is "orqa" and the TenantId is "
 `Select-AzSubscription orqa`
 
 You are now connected!
+
+# Mac
+
+# Linux
