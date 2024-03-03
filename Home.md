@@ -20,13 +20,21 @@ A dataset of images of organs is collected from various sources:
 * Oxford
 * NORIS
 
-These are jpeg or png images stored in AWS S3 buckets, one bucket per data source. 
+These are jpeg or png images stored in AWS S3 buckets, one bucket per data source. Each bucket may contain images of different types of organs.
+
+The data accosiated with each image is stored in a mysql database table. The schema has been designed to handle all oragn types and all data sources.
 
 # Scoring
+
+To train a model to predict the score, we need to know what the "correct" score is for each organ in the dataset. This is obtained by asking surgeons and other medical professionals to use their judgement to score the images.
+
+
 
 # Cloud infrastructure
 
 # Model Training
 
 # Model deployment
+
+# Orqa client
 
