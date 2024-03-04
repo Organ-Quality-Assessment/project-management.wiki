@@ -11,4 +11,4 @@ Log into the EC2 instance remotely using the private key.
 
 ssh ec2@<ip_address> 
 
-You can set up a shortcut in your .ssh/config file.
+You can set up a shortcut in your `.ssh/config` file.
