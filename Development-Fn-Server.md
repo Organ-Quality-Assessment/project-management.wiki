@@ -129,9 +129,11 @@ Check the deployed functions:
 
 # Deployment to Fn Server
 
-Deployment to the Development Fn Server is done by a GitHub action in the model repository.
+Deployment to the Development Fn Server is done automatically by a GitHub action in the model repository.
 
 Currently there are two models deployed:
 
-* liverfn 
-* kidneyfn
+* [liverfn](https://github.com/Organ-Quality-Assessment/liverfn) 
+* [kidneyfn](https://github.com/Organ-Quality-Assessment/kidneyfn)
+
+The github action performs the following steps to deploy the model:
