@@ -55,7 +55,11 @@ Install docker from the repository:
 
 Start the docker service:
 
-service docker 
+`sudo systemctl start docker`
+
+Check the status of the docker service:
+
+`systemctl status docker`
 
 ## Install Fn Server on the EC2 instance
 
