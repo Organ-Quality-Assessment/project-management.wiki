@@ -17,13 +17,23 @@ Go to EC2 instances, there should be one called Fn Server running.
 To create a new one from scratch:
 1. Click Launch instances
 2. Fill in the form: Name: "Fn Server"; OS: Amazon Linux 64 bit; Instance type: t2.medium; Create key pair
-3. Click launch instance & share the downloaded private key with the Development group
+3. Click launch instance & share the downloaded key with the Development group
 
-Log into the EC2 instance remotely using the private key.
+Log into the EC2 instance remotely using the key.
 
-ssh ec2@<ip_address> 
+ssh -i .ssh/config/<key_name>.pem ec2-user@<ip_address> 
 
 You can set up a shortcut in your `.ssh/config` file.
+
+> Host fn-server-dev
+>     HostName <ip_address>
+>     User ec2-user
+>     Port 22
+>     IdentityFile ~/.ssh/<key_name>.pem
+
+Then you can connect to the fn server with a simpler command:
+
+`ssh fn-server-dev`
 
 ## Install Caddy web server on the EC2 instance
 
