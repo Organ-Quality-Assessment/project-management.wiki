@@ -111,6 +111,12 @@ List the functions within the app pythonapp:
 
 `fn list functions pythonapp`
 
+## Update Cloudflare 
+
+Update the A record in Cloudflare to link the new IP address with the domain fnserver-dev.orqa.uk. 
+
+You will need to create a Cloudflare account and contact mark.turner@newcastle.ac.uk to request to be added to his account for orqa.uk.
+
 # Investigating issues on the development Fn Server
 
 Try restarting docker:
@@ -136,4 +142,9 @@ Currently there are two models deployed:
 * [liverfn](https://github.com/Organ-Quality-Assessment/liverfn) 
 * [kidneyfn](https://github.com/Organ-Quality-Assessment/kidneyfn)
 
-The github action performs the following steps to deploy the model:
+The GitHub action performs the following steps to deploy the model:
+
+1. Install the fn CLI: `curl -LSs https://raw.githubusercontent.com/fnproject/cli/master/install | sh`
+2. Log in to docker hub: `echo "${{ secrets.DOCKER_PASSWORD }}" | docker login --username ${{ secrets.DOCKER_USERNAME }} --password-stdin`
+3. Check the ID of the model e.g. `fn inspect function pythonapp liverfn`
+4. Deploy the model `fn deploy --verbose --app pythonapp`
