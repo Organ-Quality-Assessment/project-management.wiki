@@ -75,7 +75,7 @@ Log in to docker:
 
 `sudo docker login`
 
-Enter the username and password of the docker account.
+Enter the username and password of the docker account. Contact robin.nandi@newcastle.ac.uk for the credentials of the dockerhub account.
 
 Start the fn server to run in the background:
 
