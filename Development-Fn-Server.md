@@ -97,3 +97,35 @@ Then start the fn server:
 
 ## Test the Fn Server
 
+Check the fn version - should show both client and server versions.
+
+`fn version`
+
+![image](https://github.com/Organ-Quality-Assessment/project-management/assets/770039/0ff9cb1c-a9ff-4a34-8d6e-cae3f0530e14)
+
+List the apps in fn:
+
+`fn list apps`
+
+List the functions within the app pythonapp:
+
+`fn list functions pythonapp`
+
+# Investigating issues on the development Fn Server
+
+Try restarting docker:
+
+`sudo systemctl restart docker`
+
+Try restarting Fn Server:
+
+`sudo fn stop`
+
+`sudo fn start -d`
+
+Check the deployed functions:
+
+`fn list functions pythonapp`
+
+# Deployment to Fn Server
+
