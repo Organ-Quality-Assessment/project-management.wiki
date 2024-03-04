@@ -143,7 +143,7 @@ Check the deployed functions:
 
 # Deployment to Fn Server
 
-Deployment to the Development Fn Server is done automatically by a GitHub action in the model repository.
+Deployment of models as serverless functions to the Development Fn Server is done automatically by a GitHub action in the model repository.
 
 Currently there are two models deployed:
 
