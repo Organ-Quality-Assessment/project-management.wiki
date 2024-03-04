@@ -65,8 +65,11 @@ If it is running fine, the status should look like this:
 
 ![image](https://github.com/Organ-Quality-Assessment/project-management/assets/770039/cf859674-515c-448d-b65d-7df2a75391b6)
 
+## Install Fn on the EC2 instance
 
-## Install Fn Server on the EC2 instance
+On the EC2 instance install fn with the following command:
+
+
 
 ## Test the Fn Server
 
