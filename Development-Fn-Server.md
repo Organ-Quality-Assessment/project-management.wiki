@@ -49,7 +49,13 @@ Then you can connect to the fn server with a simpler command:
 
 ## Install Docker on the EC2 instance
 
+Install docker from the repository:
 
+`sudo dnf install docker`
+
+Start the docker service:
+
+service docker 
 
 ## Install Fn Server on the EC2 instance
 
