@@ -21,7 +21,7 @@ To create a new one from scratch:
 
 Log into the EC2 instance remotely using the key.
 
-ssh -i .ssh/config/<key_name>.pem ec2-user@<ip_address> 
+`ssh -i .ssh/config/<key_name>.pem ec2-user@<ip_address> `
 
 You can set up a shortcut in your `.ssh/config` file.
 
