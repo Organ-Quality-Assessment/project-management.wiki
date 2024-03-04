@@ -19,6 +19,12 @@ To create a new one from scratch:
 2. Fill in the form: Name: "Fn Server"; OS: Amazon Linux 64 bit; Instance type: t2.medium; Create key pair
 3. Click launch instance & share the downloaded key with the Development group
 
+You should now see the instance running on the AWS console under "EC2 > Instances".
+
+![image](https://github.com/Organ-Quality-Assessment/project-management/assets/770039/1f1c6256-f294-4c94-98d6-d9f2554c9d7e)
+
+If you click on the instance, you will see details such as the IP address required for connection. You can also manage the state of the instance from here with "Insatance state" to stop, start, reboot or terminate the instance.
+
 ## Connect to EC2 instance
 
 SSH into the EC2 instance using the IP address and the key.
