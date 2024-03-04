@@ -24,6 +24,7 @@
 ## AWS
 - [[Connect to AWS from the command line]]
 - [[User Management on AWS]]
+- [[Development Fn Server]]
 
 ## Azure
 - [[Connect to Azure from the command line]]
