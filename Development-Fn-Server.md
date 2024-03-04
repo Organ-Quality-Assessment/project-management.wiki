@@ -19,7 +19,7 @@ To create a new one from scratch:
 2. Fill in the form: Name: "Fn Server"; OS: Amazon Linux 64 bit; Instance type: t2.medium; Create key pair
 3. Click launch instance & share the downloaded key with the Development group
 
-SSH into the EC2 instance remotely using the key.
+SSH into the EC2 instance using the IP address and the key.
 
 `ssh -i .ssh/config/<key_name>.pem ec2-user@<ip_address> `
 
