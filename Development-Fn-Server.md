@@ -6,10 +6,6 @@ The Development Fn Server runs on an EC2 instanace in the Development account on
 
 Models are deployed as serverless functions which are accessed via a HTTPS POST request.
 
-So far we have 2 models:
-* liverfn
-* kidneyfn
-
 # Set up the Development Fn Server
 
 ## Create an EC2 instance  
@@ -30,6 +26,10 @@ ssh ec2@<ip_address>
 You can set up a shortcut in your `.ssh/config` file.
 
 ## Install Caddy web server on the EC2 instance
+
+## Install Docker on the EC2 instance
+
+
 
 ## Install Fn Server on the EC2 instance
 
