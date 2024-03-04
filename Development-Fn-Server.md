@@ -25,11 +25,13 @@ ssh -i .ssh/config/<key_name>.pem ec2-user@<ip_address>
 
 You can set up a shortcut in your `.ssh/config` file.
 
-> Host fn-server-dev
->     HostName <ip_address>
->     User ec2-user
->     Port 22
->     IdentityFile ~/.ssh/<key_name>.pem
+```
+Host fn-server-dev
+    HostName <ip_address>
+    User ec2-user
+    Port 22
+    IdentityFile ~/.ssh/<key_name>.pem
+```
 
 Then you can connect to the fn server with a simpler command:
 
