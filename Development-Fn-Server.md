@@ -156,5 +156,3 @@ The GitHub action performs the following steps to deploy the model:
 2. Log in to docker hub: `echo "${{ secrets.DOCKER_PASSWORD }}" | docker login --username ${{ secrets.DOCKER_USERNAME }} --password-stdin`
 3. Check the ID of the model e.g. `fn inspect function pythonapp liverfn`
 4. Deploy the model `fn deploy --verbose --app pythonapp`
-
-You can perform these steps manually after cloning the model repo, or re-run the GitHub action.
