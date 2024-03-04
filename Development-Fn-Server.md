@@ -59,7 +59,12 @@ Start the docker service:
 
 Check the status of the docker service:
 
-`systemctl status docker`
+`sudo systemctl status docker`
+
+If it is running fine, the status should look like this:
+
+![image](https://github.com/Organ-Quality-Assessment/project-management/assets/770039/cf859674-515c-448d-b65d-7df2a75391b6)
+
 
 ## Install Fn Server on the EC2 instance
 
