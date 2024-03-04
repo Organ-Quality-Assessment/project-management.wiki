@@ -47,6 +47,14 @@ Then you can connect to the fn server with a simpler command:
 
 ## Install Caddy web server on the EC2 instance
 
+Caddy server (https://caddyserver.com/) provides a web server with automatic SSL, no need to renew certificates.
+
+`sudo dnf install 'dnf-command(copr)'`
+
+`sudo dnf copr enable @caddy/caddy`
+
+`sudo dnf install caddy`
+
 ## Install Docker on the EC2 instance
 
 On the EC2 instance install docker from the repository:
@@ -148,3 +156,5 @@ The GitHub action performs the following steps to deploy the model:
 2. Log in to docker hub: `echo "${{ secrets.DOCKER_PASSWORD }}" | docker login --username ${{ secrets.DOCKER_USERNAME }} --password-stdin`
 3. Check the ID of the model e.g. `fn inspect function pythonapp liverfn`
 4. Deploy the model `fn deploy --verbose --app pythonapp`
+
+You can perform these steps manually after cloning the model repo, or re-run the GitHub action.
