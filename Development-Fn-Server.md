@@ -129,3 +129,9 @@ Check the deployed functions:
 
 # Deployment to Fn Server
 
+Deployment to the Development Fn Server is done by a GitHub action in the model repository.
+
+Currently there are two models deployed:
+
+* liverfn 
+* kidneyfn
