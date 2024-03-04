@@ -69,7 +69,31 @@ If it is running fine, the status should look like this:
 
 On the EC2 instance install fn with the following command:
 
+`curl -LSs https://raw.githubusercontent.com/fnproject/cli/master/install | sh`
 
+Log in to docker:
+
+`sudo docker login`
+
+Enter the username and password of the docker account.
+
+Start the fn server to run in the background:
+
+`sudo fn start -d`
+
+If you get the following error:
+
+![image](https://github.com/Organ-Quality-Assessment/project-management/assets/770039/c69dfc96-a9e5-49ec-a354-6937924f88cf)
+
+Create a docker group on Linux and add the ec2-user to that group:
+
+`sudo groupadd docker`
+
+`sudo usermod -aG docker ec2-user`
+
+Then start the fn server:
+
+`sudo fn start -d`
 
 ## Test the Fn Server
 
