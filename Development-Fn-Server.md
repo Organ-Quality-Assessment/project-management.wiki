@@ -55,7 +55,15 @@ Caddy server (https://caddyserver.com/) provides a web server with automatic SSL
 
 `sudo dnf install caddy`
 
-EDIT: Unfortunatley this repo (EPEL) is not available on Amazon Linux 2023. So I am using RHEL instead.
+EDIT: Unfortunatley this repo (EPEL) is not available on Amazon Linux 2023. So I am using Amazon Linux 2 instead.
+
+`sudo yum install yum-plugin-copr`
+
+`sudo yum copr enable @caddy/caddy epel-7-$(arch)`
+
+`sudo yum install caddy`
+
+See: http://www.asheiduk.de/post/install-caddy-on-amazon-linux-2/
 
 Verify the installation by checking the caddy version:
 
