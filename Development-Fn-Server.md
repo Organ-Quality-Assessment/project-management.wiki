@@ -70,7 +70,6 @@ Edit the Caddyfile at `/etc/caddy/Caddyfile` to enable SSL:
 
 ![image](https://github.com/Organ-Quality-Assessment/project-management/assets/770039/75afef3d-6c77-4f38-bc86-1874fe70b9b5)
 
-
 Start caddy service:
 
 `sudo systemctl start caddy`
@@ -79,13 +78,15 @@ Check the status of the caddy service:
 
 `sudo systemctl status caddy`
 
-You should now be able to access the server from http://<ip_address>.
+![image](https://github.com/Organ-Quality-Assessment/project-management/assets/770039/991cf166-35e9-40e0-b012-4f6c16aee8e0)
 
 ## Install Docker on the EC2 instance
 
 On the EC2 instance install docker from the repository:
 
 `sudo dnf install docker`
+
+EDIT: Docker is not supported on RHEL (only podman). So I will use Amazon Linux 2.
 
 Start the docker service:
 
