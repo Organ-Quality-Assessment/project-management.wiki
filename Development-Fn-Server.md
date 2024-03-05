@@ -55,6 +55,10 @@ Caddy server (https://caddyserver.com/) provides a web server with automatic SSL
 
 `sudo dnf install caddy`
 
+EDIT: Unfortunatley this repo (EPEL) is not available on Amazon Linux 2023. So I am using RHEL instead.
+
+  
+
 ## Install Docker on the EC2 instance
 
 On the EC2 instance install docker from the repository:
