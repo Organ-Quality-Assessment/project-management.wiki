@@ -138,6 +138,8 @@ Then start the fn server:
 
 `sudo fn start -d`
 
+Note: On Amazon Linux 2, I have to run `sudo /usr/local/bin/fn start -d` as fn is not automatically in the path for sudo.
+
 ## Create an app called "pythonapp"
 
 Create an app called "pythonapp" on the Fn server:
