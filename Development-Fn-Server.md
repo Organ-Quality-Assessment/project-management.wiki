@@ -57,7 +57,29 @@ Caddy server (https://caddyserver.com/) provides a web server with automatic SSL
 
 EDIT: Unfortunatley this repo (EPEL) is not available on Amazon Linux 2023. So I am using RHEL instead.
 
-  
+Verify the installation by checking the caddy version:
+
+`caddy version`
+
+![image](https://github.com/Organ-Quality-Assessment/project-management/assets/770039/aa98eb3d-c8b4-4ec5-bf95-9cd59c9f1e0d)
+
+Edit the Caddyfile at `/etc/caddy/Caddyfile` to enable SSL:
+
+* Replace the :80 with your domain name fnserver-dev.orqa.uk
+* Uncomment the reverse_proxy line
+
+![image](https://github.com/Organ-Quality-Assessment/project-management/assets/770039/75afef3d-6c77-4f38-bc86-1874fe70b9b5)
+
+
+Start caddy service:
+
+`sudo systemctl start caddy`
+
+Check the status of the caddy service:
+
+`sudo systemctl status caddy`
+
+You should now be able to access the server from http://<ip_address>.
 
 ## Install Docker on the EC2 instance
 
