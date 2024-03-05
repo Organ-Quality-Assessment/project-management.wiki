@@ -129,6 +129,8 @@ List the apps in fn:
 
 `fn list apps`
 
+![image](https://github.com/Organ-Quality-Assessment/project-management/assets/770039/95b661c4-af20-42c7-8714-58868a89fd24)
+
 List the functions within the app pythonapp:
 
 `fn list functions pythonapp`
