@@ -103,6 +103,20 @@ Then start the fn server:
 
 `sudo fn start -d`
 
+## Create an app called "pythonapp"
+
+Create an app called "pythonapp" on the Fn server:
+
+`fn create app pythonapp`
+
+![image](https://github.com/Organ-Quality-Assessment/project-management/assets/770039/0249596b-eac0-457c-bc2a-5f8d17740a1b)
+
+Verify that it is there by listing apps:
+
+`fn list apps`
+
+![image](https://github.com/Organ-Quality-Assessment/project-management/assets/770039/c4916f52-4aa3-4718-87cc-81a76c03608d)
+
 ## Test the Fn Server
 
 Check the fn version - should show both client and server versions.
