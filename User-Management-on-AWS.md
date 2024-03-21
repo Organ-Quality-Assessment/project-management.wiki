@@ -11,7 +11,7 @@ You can see the aws accounts you have access to:
 
 # Managing user access
 
-# Organisations, Accounts and Users
+# Organisations, Accounts, Users and Billing
 
 An AWS Organisation contains all the resources used by the organisation. This can consist of multiple AWS accounts.
 
