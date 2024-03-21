@@ -26,6 +26,8 @@
 - [[User Management on AWS]]
 - [[Cloud infrastructure diagram]]
 - [[Uploading images of organs & associated data]]
+- [[RDS mysql database and connection]]
+- [[Strapi & caddy EC2 instance]]
 - [[Development Fn Server]]
 - [[Production Fn Server]]
 - [[Orqa Client Development]]
