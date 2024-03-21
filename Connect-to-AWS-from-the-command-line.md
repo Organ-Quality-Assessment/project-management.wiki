@@ -111,7 +111,7 @@ List your current profile:
 
 `aws configure list`
 
-Switch to a different profile:
+Switch to a different profile using the AWS_PROFILE environment variable:
 
 Windows Powershell:
 `$Env:AWS_PROFILE="profile_name"`
