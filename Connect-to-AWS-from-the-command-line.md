@@ -111,6 +111,10 @@ List your current profile:
 
 `aws configure list`
 
+Get caller identity for current profile:
+
+`aws sts get-caller-identity`
+
 Switch to a different profile using the AWS_PROFILE environment variable:
 
 Windows Powershell:
