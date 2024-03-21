@@ -97,6 +97,12 @@ aws_secret_access_key = AWS_SECRET_ACCESS_KEY_production
 aws_session_token = AWS_SESSION_TOKEN_production
 ```
 
+You can get the credentials by logging into the AWS access portal for orqa:
+https://d-9c677fbc66.awsapps.com/start
+
+![image](https://github.com/Organ-Quality-Assessment/project-management/assets/770039/fcdbe22f-b1c2-4e42-b092-2ab1171706cf)
+
+
 List profiles from the command line:
 
 `aws configure list-profiles`
