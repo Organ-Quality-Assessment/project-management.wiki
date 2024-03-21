@@ -94,6 +94,18 @@ aws_access_key_id = AWS_ACCESS_KEY_ID_production
 aws_secret_access_key = AWS_SECRET_ACCESS_KEY_production
 ```
 
+List profiles from the command line:
+
+`aws configure list-profiles`
+
+List your current profile:
+
+`aws configure list`
+
+Switch to a different profile:
+
+`export AWS_PROFILE=profile_name`
+
 # Example usage
 
 ## List EC2 instances
