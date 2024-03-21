@@ -25,6 +25,7 @@
 - [[Connect to AWS from the command line]]
 - [[User Management on AWS]]
 - [[Cloud infrastructure diagram]]
+- [[Uploading images of organs & associated data]]
 - [[Development Fn Server]]
 - [[Production Fn Server]]
 - [[Orqa Client Development]]
