@@ -84,14 +84,17 @@ aws_secret_access_key = AWS_SECRET_ACCESS_KEY_default
 [scoring]
 aws_access_key_id = AWS_ACCESS_KEY_ID_scoring
 aws_secret_access_key = AWS_SECRET_ACCESS_KEY_scoring
+aws_session_token = AWS_SESSION_TOKEN_scoring
 
 [development]
 aws_access_key_id = AWS_ACCESS_KEY_ID_development
 aws_secret_access_key = AWS_SECRET_ACCESS_KEY_development
+aws_session_token = AWS_SESSION_TOKEN_development
 
 [production]
 aws_access_key_id = AWS_ACCESS_KEY_ID_production
 aws_secret_access_key = AWS_SECRET_ACCESS_KEY_production
+aws_session_token = AWS_SESSION_TOKEN_production
 ```
 
 List profiles from the command line:
@@ -114,4 +117,8 @@ Linux:
 
 ## List EC2 instances
 
+`aws ec2 describe-instances`
+
 ## List S3 buckets
+
+`aws s3 ls`
