@@ -33,10 +33,6 @@
 - [[Orqa Client Development]]
 - [[Orqa Client Production]]
 
-## Azure
-- [[Connect to Azure from the command line]]
-- [[User Management on Azure]]
-
 ## Documentation
 
 - [[Documentation Folder]]
