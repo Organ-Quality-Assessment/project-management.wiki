@@ -26,5 +26,6 @@ You can also see the contents of the bucket (the list of jpeg images) from the c
 
 ![image](https://github.com/Organ-Quality-Assessment/project-management/assets/770039/b14de8f3-b55f-4b68-8fb0-5d870924197c)
 
+# MySQL database
 
 The data accosiated with each image is stored in a mysql database table. The schema has been designed to handle all oragn types and all data sources.
