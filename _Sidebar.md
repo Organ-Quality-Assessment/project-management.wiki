@@ -26,7 +26,6 @@
 - [[User Management on AWS]]
 - [[Development Fn Server]]
 - [[Production Fn Server]]
-- [[Organisations, Accounts and Users]]
 - [[Orqa Client Development]]
 - [[Orqa Client Production]]
 
