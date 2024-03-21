@@ -28,6 +28,7 @@
 - [[Uploading images of organs & associated data]]
 - [[RDS mysql database and connection]]
 - [[Strapi & caddy EC2 instance]]
+- [[Scoring application on ECS]]
 - [[Development Fn Server]]
 - [[Production Fn Server]]
 - [[Orqa Client Development]]
