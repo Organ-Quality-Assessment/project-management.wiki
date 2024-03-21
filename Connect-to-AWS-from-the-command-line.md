@@ -103,6 +103,8 @@ https://d-9c677fbc66.awsapps.com/start
 ![image](https://github.com/Organ-Quality-Assessment/project-management/assets/770039/fb6f2165-6b3a-4787-9dc1-6711ddc0d4e7)
 
 
+You will have to update these credentials periodically as they are per session, not permanent. 
+
 List profiles from the command line:
 
 `aws configure list-profiles`
