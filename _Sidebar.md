@@ -24,6 +24,7 @@
 ## AWS
 - [[Connect to AWS from the command line]]
 - [[User Management on AWS]]
+- [[Cloud infrastructure diagram]]
 - [[Development Fn Server]]
 - [[Production Fn Server]]
 - [[Orqa Client Development]]
