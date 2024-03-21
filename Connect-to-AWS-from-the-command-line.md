@@ -104,8 +104,8 @@ List your current profile:
 
 Switch to a different profile:
 
-Windows:
-`set AWS_PROFILE=profile_name`
+Windows Powershell:
+`$Env:AWS_PROFILE="profile_name"`
 
 Linux:
 `export AWS_PROFILE=profile_name`
