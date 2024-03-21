@@ -51,6 +51,49 @@ aws_access_key_id = AWS_ACCESS_KEY_ID
 aws_secret_access_key = AWS_SECRET_ACCESS_KEY
 ```
 
+You can define multiple profiles to switch between AWS accounts.
+
+Within the orqa AWS Organisation there are 3 accounts:
+* scoring
+* development
+* production
+
+So you can define 3 profiles in your .aws/config and .aws/credentials files.
+
+.aws/config
+```
+[default]
+region = eu-west-2
+
+[profile scoring]
+region = eu-west-2
+
+[profile development]
+region = eu-west-2
+
+[profile production]
+region = eu-west-2
+```
+
+.aws/credentials
+```
+[default]
+aws_access_key_id = AWS_ACCESS_KEY_ID_default
+aws_secret_access_key = AWS_SECRET_ACCESS_KEY_default
+
+[scoring]
+aws_access_key_id = AWS_ACCESS_KEY_ID_scoring
+aws_secret_access_key = AWS_SECRET_ACCESS_KEY_scoring
+
+[development]
+aws_access_key_id = AWS_ACCESS_KEY_ID_development
+aws_secret_access_key = AWS_SECRET_ACCESS_KEY_development
+
+[production]
+aws_access_key_id = AWS_ACCESS_KEY_ID_production
+aws_secret_access_key = AWS_SECRET_ACCESS_KEY_production
+```
+
 # Example usage
 
 ## List EC2 instances
