@@ -1,6 +1,8 @@
 You can download the AWS Command Line Interface to interact with AWS (e.g. create resources) from the command line. 
 
-# Windows
+# Install AWS CLI
+
+## Windows
 
 Download and run the AWS CLI installer: 
 
@@ -10,7 +12,7 @@ Check the installation has worked. Open powershell and type command:
 
 `aws --version`
 
-# Linux
+## Linux
 
 To install the AWS CLI:
 
@@ -31,3 +33,11 @@ sudo ./aws/install --bin-dir /usr/local/bin --install-dir /usr/local/aws-cli --u
 Check the installation has worked:
 
 `aws --version`
+
+# Set AWS access credentials
+
+# Example usage
+
+## List EC2 instances
+
+## List S3 buckets
