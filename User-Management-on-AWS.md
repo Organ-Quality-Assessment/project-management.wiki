@@ -11,6 +11,14 @@ You can see the aws accounts you have access to:
 
 # Managing user access
 
+You need to log into the root account to manage user access.
+
+## Create a new user
+
+## Create a new group
+
+## xxx
+
 # Organisations, Accounts, Users and Billing
 
 An AWS Organisation contains all the resources used by the organisation. This can consist of multiple AWS accounts.
