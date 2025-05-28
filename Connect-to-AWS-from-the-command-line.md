@@ -12,6 +12,18 @@ Check the installation has worked. Open powershell and type command:
 
 `aws --version`
 
+## Mac
+
+Easiest way is to use Homebrew. 
+
+Install Homebrew - ``/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"``
+
+If you already have Homebrew installed, ensure it's updated ``brew update`` 
+
+Install the AWS CLI ``brew install awscli``
+
+Verify installation ``aws --version``
+
 ## Linux
 
 To install the AWS CLI:
