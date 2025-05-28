@@ -16,13 +16,21 @@ Check the installation has worked. Open powershell and type command:
 
 Easiest way is to use Homebrew. 
 
-Install Homebrew - ``/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"``
+Install Homebrew:
 
-If you already have Homebrew installed, ensure it's updated ``brew update`` 
+``/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"``
 
-Install the AWS CLI ``brew install awscli``
+If you already have Homebrew installed, ensure it's updated:
 
-Verify installation ``aws --version``
+``brew update`` 
+
+Install the AWS CLI:
+
+``brew install awscli``
+
+Verify installation:
+
+``aws --version``
 
 ## Linux
 
